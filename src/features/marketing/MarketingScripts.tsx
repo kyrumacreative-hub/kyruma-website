@@ -12,7 +12,8 @@ export type MarketingEvent =
   | "start_discovery" | "conversation_started" | "conversation_completed"
   | "complete_discovery" | "discovery_opened" | "resume_discovery" | "exit_before_finish"
   | "scroll_50" | "scroll_90" | "view_content"
-  | "express_view" | "express_checkout" | "express_brief_completed";
+  | "express_view" | "express_checkout" | "express_brief_completed"
+  | "diagnostic_start" | "diagnostic_complete" | "diagnostic_lead";
 
 type Attribution = Record<"utm_source" | "utm_medium" | "utm_campaign" | "referrer" | "landing_page", string>;
 
@@ -43,6 +44,7 @@ export function trackMarketingEvent(event: MarketingEvent, payload: Record<strin
     start_discovery: { name: "StartDiscovery", custom: true },
     complete_discovery: { name: "CompleteDiscovery", custom: true },
     view_content: { name: "ViewContent" },
+    diagnostic_lead: { name: "Lead" },
   };
   const metaEvent = metaEvents[event];
   if (metaEvent && window.fbq) window.fbq(metaEvent.custom ? "trackCustom" : "track", metaEvent.name, payload);

@@ -7,6 +7,19 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model NewsletterSubscription {
+  id          String   @id
+  email       String   @unique
+  firstName   String?
+  locale      String
+  source      String
+  status      String
+  consentedAt DateTime
+  updatedAt   DateTime
+
+  @@index([status, consentedAt])
+}
+
 model Lead {
   id               String          @id
   organizationId   String

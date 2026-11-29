@@ -4,6 +4,14 @@ Este documento es la fuente única de prioridades del producto. Las ideas se reg
 
 ## NOW — Platform Experience Program
 
+### KYRUMA Content & Demand System — ACTIVE
+
+- Aplicar el plan de contenidos de 12 meses contra el estado real de KYRUMA, tratando objetivos y precios como hipótesis, no como garantías.
+- Publicar un diagnóstico gratuito de percepción de 10 puntos como recurso principal de captación.
+- Mantener consentimiento de privacidad y newsletter separados; no simular altas automáticas sin una audiencia conectada.
+- Conectar el diagnóstico con la infraestructura de leads, email, atribución y analítica existentes.
+- Preparar el primer ciclo editorial y de outreach reutilizando el diagnóstico, los casos y KYRUMA EXPRESS KX-001.
+
 ### KYRUMA Website · Multipage Projects — ACTIVE
 
 - Convertir la portada en una entrada editorial más enfocada, sin duplicar el archivo completo de proyectos.
