@@ -1,9 +1,12 @@
 import { UserButton } from "@clerk/nextjs";
 import { redirect } from "next/navigation";
 import {
+  approveAccessRequest,
   issuePartnerInvitation,
   linkWorkspaceExternalResource,
   provisionPartnerWorkspace,
+  reissuePartnerInvitation,
+  revokePartnerMembership,
 } from "./actions";
 import { requireCurrentActor } from "@/features/access/server/currentActor";
 import { isInternalAdminEmail } from "@/features/access/server/internalAdmin";
@@ -21,6 +24,9 @@ export default async function AccessAdminPage({
     created?: string;
     workspaceCode?: string;
     linked?: string;
+    requestApproved?: string;
+    reissued?: string;
+    membershipRevoked?: string;
   }>;
 }) {
   const actor = await requireCurrentActor();
@@ -33,6 +39,52 @@ export default async function AccessAdminPage({
   const deliveryError = params.error && /^[A-Z0-9_]{1,100}$/.test(params.error)
     ? params.error
     : "ACCESS_INVITATION_DELIVERY_FAILED";
+
+  const accessRequests = await prisma.accessRequest.findMany({
+    where: { status: "pending" },
+    orderBy: { requestedAt: "asc" },
+    select: {
+      id: true,
+      email: true,
+      displayName: true,
+      requestedAt: true,
+      updatedAt: true,
+    },
+  });
+
+  const [accessRequestHistory, invitationHistory] = await Promise.all([
+    prisma.accessRequest.findMany({
+      where: { status: { not: "pending" } },
+      orderBy: { updatedAt: "desc" },
+      take: 50,
+      select: {
+        id: true,
+        email: true,
+        displayName: true,
+        status: true,
+        requestedAt: true,
+        updatedAt: true,
+        resolvedAt: true,
+        workspaceId: true,
+      },
+    }),
+    prisma.accessInvitation.findMany({
+      orderBy: { createdAt: "desc" },
+      take: 50,
+      select: {
+        id: true,
+        email: true,
+        status: true,
+        deliveryStatus: true,
+        workspaceId: true,
+        createdAt: true,
+        deliveredAt: true,
+        expiresAt: true,
+        acceptedAt: true,
+        revokedAt: true,
+      },
+    }),
+  ]);
 
   const workspaces = await prisma.workspace.findMany({
     orderBy: [{ createdAt: "desc" }],
@@ -74,14 +126,20 @@ export default async function AccessAdminPage({
     },
     orderBy: { joinedAt: "asc" },
     select: {
+      id: true,
+      userId: true,
       workspaceId: true,
+      joinedAt: true,
       user: { select: { email: true, displayName: true } },
     },
   });
   const partnerOwnerByWorkspace = new Map(
     partnerOwners
       .filter((membership) => membership.workspaceId)
-      .map((membership) => [membership.workspaceId, membership.user]),
+      .map((membership) => [membership.workspaceId, membership]),
+  );
+  const workspaceNameById = new Map(
+    workspaces.map((workspace) => [workspace.id, workspace.name]),
   );
 
   return (
@@ -102,7 +160,7 @@ export default async function AccessAdminPage({
 
         {params.delivery === "sent" || params.sent === "1" ? (
           <div className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
-            <p>Invitación enviada correctamente.</p>
+            <p>{params.reissued === "1" ? "Invitación reemitida correctamente." : "Invitación enviada correctamente."}</p>
             <p className="mt-2 text-sm text-[var(--muted)]">
               Clerk ha aceptado la entrega del email de acceso.
             </p>
@@ -145,6 +203,245 @@ export default async function AccessAdminPage({
           </div>
         ) : null}
 
+        {params.membershipRevoked === "1" ? (
+          <div className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+            <p>Acceso del partner revocado correctamente.</p>
+            <p className="mt-2 text-sm text-[var(--muted)]">
+              La identidad se conserva, pero ya no existe una Membership activa para ese Workspace.
+            </p>
+          </div>
+        ) : null}
+
+        <section className="mt-10 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs uppercase tracking-[.22em] text-[var(--primary)]">
+                Solicitudes de acceso
+              </p>
+              <h2 className="mt-3 text-2xl font-light">
+                {accessRequests.length
+                  ? `${accessRequests.length} pendiente${accessRequests.length === 1 ? "" : "s"}`
+                  : "Sin solicitudes pendientes"}
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
+                Aquí aparecen las personas que han iniciado sesión pero todavía no
+                tienen una Membership activa. Aprobar una solicitud no concede
+                acceso directo: emite la invitación segura para el Workspace que
+                selecciones.
+              </p>
+            </div>
+            <span className="rounded-full border border-[var(--border)] px-4 py-2 text-sm text-[var(--muted)]">
+              Revisión humana obligatoria
+            </span>
+          </div>
+
+          {params.requestApproved === "1" ? (
+            <div className="mt-6 rounded-2xl bg-[var(--surface-soft)] p-5">
+              <p>Solicitud aprobada y vinculada a una invitación.</p>
+            </div>
+          ) : null}
+
+          {accessRequests.length ? (
+            <div className="mt-6 grid gap-4">
+              {accessRequests.map((request) => (
+                <form
+                  action={approveAccessRequest}
+                  className="grid gap-5 rounded-2xl bg-[var(--surface-soft)] p-5 md:grid-cols-[1fr_1fr_auto] md:items-end"
+                  key={request.id}
+                >
+                  <input name="requestId" type="hidden" value={request.id} />
+                  <div>
+                    <p className="font-medium">
+                      {request.displayName ?? "Identidad verificada"}
+                    </p>
+                    <p className="mt-1 text-sm text-[var(--muted)]">{request.email}</p>
+                    <p className="mt-2 text-xs text-[var(--muted)]">
+                      Solicitud: {request.requestedAt.toLocaleString("es-ES")}
+                    </p>
+                  </div>
+                  <div>
+                    <label className="text-sm" htmlFor={`request-workspace-${request.id}`}>
+                      Workspace
+                    </label>
+                    <select
+                      className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3"
+                      disabled={!workspaces.length}
+                      id={`request-workspace-${request.id}`}
+                      name="workspaceId"
+                      required
+                    >
+                      <option value="">Selecciona un Workspace</option>
+                      {workspaces.map((workspace) => (
+                        <option
+                          disabled={workspace.status !== "active"}
+                          key={workspace.id}
+                          value={workspace.id}
+                        >
+                          {workspace.name} · {workspace.status}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <button
+                    className="rounded-full bg-[var(--foreground)] px-6 py-3 text-[var(--background)] disabled:opacity-50"
+                    disabled={!workspaces.length}
+                    type="submit"
+                  >
+                    Aprobar e invitar
+                  </button>
+                </form>
+              ))}
+            </div>
+          ) : (
+            <div className="mt-6 rounded-2xl bg-[var(--surface-soft)] p-6">
+              <p className="text-sm text-[var(--muted)]">
+                Cuando alguien pulse “Solicitar acceso a KYRUMA” desde
+                /access/pending, aparecerá aquí.
+              </p>
+            </div>
+          )}
+        </section>
+
+        <section className="mt-10 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs uppercase tracking-[.22em] text-[var(--primary)]">
+                Access Operations
+              </p>
+              <h2 className="mt-3 text-2xl font-light">Historial operativo</h2>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
+                Trazabilidad de solicitudes resueltas e invitaciones. Las invitaciones
+                pendientes pueden reemitirse: la anterior se revoca y se genera un
+                token nuevo, sin conceder acceso directamente.
+              </p>
+            </div>
+            <span className="rounded-full border border-[var(--border)] px-4 py-2 text-sm text-[var(--muted)]">
+              Últimos 50 registros
+            </span>
+          </div>
+
+          <div className="mt-8 grid gap-8 lg:grid-cols-2">
+            <div>
+              <h3 className="text-sm font-medium">Solicitudes resueltas</h3>
+              <div className="mt-4 grid gap-3">
+                {accessRequestHistory.length ? (
+                  accessRequestHistory.map((request) => (
+                    <article
+                      className="rounded-2xl bg-[var(--surface-soft)] p-5"
+                      key={request.id}
+                    >
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <p className="font-medium">
+                            {request.displayName ?? request.email}
+                          </p>
+                          <p className="mt-1 text-sm text-[var(--muted)]">
+                            {request.email}
+                          </p>
+                        </div>
+                        <span className="rounded-full border border-[var(--border)] px-3 py-1 text-xs uppercase tracking-[.12em]">
+                          {request.status}
+                        </span>
+                      </div>
+                      <p className="mt-3 text-xs text-[var(--muted)]">
+                        {request.workspaceId
+                          ? workspaceNameById.get(request.workspaceId) ?? "Workspace histórico"
+                          : "Sin Workspace"}
+                        {" · "}
+                        {request.resolvedAt?.toLocaleString("es-ES") ??
+                          request.updatedAt.toLocaleString("es-ES")}
+                      </p>
+                    </article>
+                  ))
+                ) : (
+                  <p className="rounded-2xl bg-[var(--surface-soft)] p-5 text-sm text-[var(--muted)]">
+                    Todavía no hay solicitudes resueltas.
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-medium">Invitaciones</h3>
+              <div className="mt-4 grid gap-3">
+                {invitationHistory.length ? (
+                  invitationHistory.map((invitation) => {
+                    const operationalStatus =
+                      invitation.status === "pending" &&
+                      invitation.expiresAt <= new Date()
+                        ? "expired"
+                        : invitation.status;
+                    const canReissue =
+                      invitation.status === "pending" && Boolean(invitation.workspaceId);
+
+                    return (
+                      <article
+                        className="rounded-2xl bg-[var(--surface-soft)] p-5"
+                        key={invitation.id}
+                      >
+                        <div className="flex items-start justify-between gap-4">
+                          <div>
+                            <p className="font-medium">{invitation.email}</p>
+                            <p className="mt-1 text-sm text-[var(--muted)]">
+                              {invitation.workspaceId
+                                ? workspaceNameById.get(invitation.workspaceId) ??
+                                  "Workspace histórico"
+                                : "Ámbito sin Workspace"}
+                            </p>
+                          </div>
+                          <span className="rounded-full border border-[var(--border)] px-3 py-1 text-xs uppercase tracking-[.12em]">
+                            {operationalStatus}
+                          </span>
+                        </div>
+                        <div className="mt-3 text-xs leading-5 text-[var(--muted)]">
+                          <p>Entrega: {invitation.deliveryStatus}</p>
+                          <p>
+                            Emitida: {invitation.createdAt.toLocaleString("es-ES")}
+                          </p>
+                          {invitation.acceptedAt ? (
+                            <p>
+                              Aceptada: {invitation.acceptedAt.toLocaleString("es-ES")}
+                            </p>
+                          ) : null}
+                          {invitation.revokedAt ? (
+                            <p>
+                              Revocada: {invitation.revokedAt.toLocaleString("es-ES")}
+                            </p>
+                          ) : null}
+                          {!invitation.acceptedAt && !invitation.revokedAt ? (
+                            <p>
+                              Caduca: {invitation.expiresAt.toLocaleString("es-ES")}
+                            </p>
+                          ) : null}
+                        </div>
+                        {canReissue ? (
+                          <form action={reissuePartnerInvitation} className="mt-4">
+                            <input
+                              name="invitationId"
+                              type="hidden"
+                              value={invitation.id}
+                            />
+                            <button
+                              className="rounded-full border border-[var(--border-strong)] px-4 py-2 text-sm transition-colors hover:border-[var(--foreground)]"
+                              type="submit"
+                            >
+                              Reemitir invitación
+                            </button>
+                          </form>
+                        ) : null}
+                      </article>
+                    );
+                  })
+                ) : (
+                  <p className="rounded-2xl bg-[var(--surface-soft)] p-5 text-sm text-[var(--muted)]">
+                    Todavía no hay invitaciones registradas.
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="mt-10 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -173,11 +470,11 @@ export default async function AccessAdminPage({
                     <div>
                       <h3>{workspace.name}</h3>
                       <p className="mt-2 text-sm text-[var(--muted)]">
-                        {partnerOwnerByWorkspace.get(workspace.id)?.displayName ??
+                        {partnerOwnerByWorkspace.get(workspace.id)?.user.displayName ??
                           "Partner"}
                       </p>
                       <p className="mt-1 text-sm text-[var(--muted)]">
-                        {partnerOwnerByWorkspace.get(workspace.id)?.email ??
+                        {partnerOwnerByWorkspace.get(workspace.id)?.user.email ??
                           "Identidad pendiente"}
                       </p>
                       <div className="mt-3 flex flex-wrap gap-3">
@@ -195,6 +492,29 @@ export default async function AccessAdminPage({
                           ),
                         )}
                       </div>
+                      {partnerOwnerByWorkspace.get(workspace.id) ? (
+                        <div className="mt-5 border-t border-[var(--border)] pt-4">
+                          <p className="text-xs text-[var(--muted)]">
+                            Acceso activo desde{" "}
+                            {partnerOwnerByWorkspace
+                              .get(workspace.id)
+                              ?.joinedAt?.toLocaleString("es-ES") ?? "fecha no disponible"}
+                          </p>
+                          <form action={revokePartnerMembership} className="mt-3">
+                            <input
+                              name="membershipId"
+                              type="hidden"
+                              value={partnerOwnerByWorkspace.get(workspace.id)?.id}
+                            />
+                            <button
+                              className="rounded-full border border-red-300 px-4 py-2 text-sm"
+                              type="submit"
+                            >
+                              Revocar acceso
+                            </button>
+                          </form>
+                        </div>
+                      ) : null}
                     </div>
                     <span className="rounded-full border border-[var(--border)] px-3 py-1 text-xs uppercase tracking-[.16em]">
                       {workspace.status}
@@ -296,13 +616,15 @@ export default async function AccessAdminPage({
         >
           <div>
             <p className="text-xs uppercase tracking-[.22em] text-[var(--primary)]">
-              Aprovisionamiento
+              Importación excepcional
             </p>
-            <h2 className="mt-3 text-2xl font-light">Crear Partner Workspace</h2>
+            <h2 className="mt-3 text-2xl font-light">Importar relación existente</h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
-              Utiliza una identidad que ya haya iniciado sesión con Clerk. Platform
-              creará de forma atómica Lead importado, Partner, Workspace, owner y
-              permisos. Los enlaces externos son opcionales.
+              Usa esta vía solo para migraciones, recuperación de relaciones previas
+              o reparaciones administrativas justificadas. No sustituye el flujo
+              canónico Lead → Discovery → Qualification → Partner. La identidad debe
+              existir previamente en Clerk; Platform creará el Lead de importación,
+              Partner, Workspace, owner y permisos de forma atómica.
             </p>
           </div>
 
@@ -361,7 +683,7 @@ export default async function AccessAdminPage({
             className="rounded-full bg-[var(--foreground)] px-6 py-3 text-[var(--background)]"
             type="submit"
           >
-            Crear Workspace y activar partner
+            Importar Partner y crear Workspace
           </button>
         </form>
 

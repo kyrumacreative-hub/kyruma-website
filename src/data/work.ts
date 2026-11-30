@@ -9,6 +9,7 @@ export interface WorkCase {
   readonly publicUrl?: string;
   readonly updatedAt: string;
   readonly status: "active" | "completed";
+  readonly publication: "public" | "hold";
   readonly headline: LocalizedText;
   readonly intro: LocalizedText;
   readonly sector: LocalizedText;
@@ -22,14 +23,15 @@ export interface WorkCase {
   readonly socialLinks?: readonly { readonly label: string; readonly url: string }[];
 }
 
-export const workCases: readonly WorkCase[] = [
+const allWorkCases: readonly WorkCase[] = [
   {
     slug: "pequenas-luces",
-    publicId: "WORK-004",
+    publicId: "KYR-003",
     client: "Pequeñas Luces",
     publicUrl: "https://open.spotify.com/show/48FjmoOG82T6G9jsloYyFC",
     updatedAt: "2026-10-04",
     status: "active",
+    publication: "hold",
     headline: { es: "Pequeñas Luces", en: "Pequeñas Luces" },
     intro: {
       es: "Un podcast infantil que cuenta la fe con la espontaneidad, la alegría y la mirada de sus jóvenes protagonistas.",
@@ -38,28 +40,28 @@ export const workCases: readonly WorkCase[] = [
     sector: { es: "Podcast y comunidad", en: "Podcast and community" },
     project: { es: "Experiencia web editorial", en: "Editorial web experience" },
     summary: {
-      es: "Una casa digital en desarrollo para reunir episodios, historias y comunidad alrededor del podcast Pequeñas Luces.",
-      en: "A digital home in development to bring together episodes, stories and community around the Pequeñas Luces podcast.",
+      es: "Un proyecto cliente en fase de Discovery para reunir episodios, historias y comunidad alrededor del podcast Pequeñas Luces. La fase actual está a la espera de continuación.",
+      en: "A client project in Discovery focused on bringing together episodes, stories and community around the Pequeñas Luces podcast. The current phase is awaiting continuation.",
     },
     context: {
       es: "Pequeñas Luces nace del grupo de postcomunión de la Parroquia Nuestra Señora de la Concepción de Morata de Tajuña. Hoy vive principalmente en el podcast y en redes sociales.",
       en: "Pequeñas Luces grew from the post-communion group at Nuestra Señora de la Concepción parish in Morata de Tajuña. Today it lives primarily through its podcast and social channels.",
     },
     direction: {
-      es: "La dirección aprobada convierte el proyecto en un pequeño magazine vivo: podcast, blog, comunidad y newsletter, respetando su identidad alegre y evitando una expresión institucional.",
-      en: "The approved direction turns the project into a lively small magazine: podcast, blog, community and newsletter, preserving its joyful identity and avoiding an institutional tone.",
+      es: "La dirección de trabajo desarrollada por KYRUMA plantea un pequeño magazine vivo —podcast, blog, comunidad y newsletter— respetando su identidad alegre y evitando una expresión institucional. El alcance publicado seguirá condicionado por evidencia y permiso.",
+      en: "KYRUMA’s working direction proposes a lively small magazine — podcast, blog, community and newsletter — preserving its joyful identity and avoiding an institutional tone. Any published scope remains subject to evidence and permission.",
     },
     services: {
       es: ["Arquitectura de contenidos", "Experiencia web", "Podcast", "Blog editorial", "Comunidad y newsletter"],
       en: ["Content architecture", "Web experience", "Podcast", "Editorial blog", "Community and newsletter"],
     },
     evidence: {
-      es: ["Podcast oficial activo en Spotify", "Identidad y dirección digital aprobadas", "Arquitectura V1 definida", "Experiencia web en desarrollo"],
-      en: ["Official podcast active on Spotify", "Approved identity and digital direction", "Defined V1 architecture", "Web experience in development"],
+      es: ["Cliente KYR-003 confirmado", "Discovery recibido", "Podcast oficial activo en Spotify", "Dirección de identidad/web documentada"],
+      en: ["KYR-003 client status confirmed", "Discovery received", "Official podcast active on Spotify", "Identity/web direction documented"],
     },
     next: {
-      es: "La siguiente fase convierte el material aprobado en una web editorial responsive y preparada para publicar nuevos episodios y contenidos.",
-      en: "The next phase turns the approved material into a responsive editorial website ready for new episodes and stories.",
+      es: "La siguiente fase se reanudará cuando Pequeñas Luces confirme la continuación. El caso permanece en HOLD para portfolio hasta registrar permiso y evidencia suficiente.",
+      en: "The next phase will resume when Pequeñas Luces confirms continuation. The case remains on HOLD for portfolio use until permission and sufficient evidence are recorded.",
     },
     socialLinks: [
       { label: "Spotify", url: "https://open.spotify.com/show/48FjmoOG82T6G9jsloYyFC" },
@@ -68,11 +70,12 @@ export const workCases: readonly WorkCase[] = [
   },
   {
     slug: "rihat-sax-quartet",
-    publicId: "WORK-005",
+    publicId: "KYR-004",
     client: "Rihat Sax Quartet",
     publicUrl: "https://museosanjuandedios.es/index.php?id=345&seccion=actividades",
     updatedAt: "2026-10-04",
     status: "active",
+    publication: "hold",
     headline: { es: "Rihat Sax Quartet", en: "Rihat Sax Quartet" },
     intro: {
       es: "Cuatro saxofones, una formación común y una presencia musical que encuentra su fuerza en el conjunto.",
@@ -81,16 +84,16 @@ export const workCases: readonly WorkCase[] = [
     sector: { es: "Música y cultura", en: "Music and culture" },
     project: { es: "Proyecto en documentación", en: "Project being documented" },
     summary: {
-      es: "Incorporamos Rihat Sax Quartet al archivo de KYRUMA con una primera ficha basada únicamente en evidencia pública verificable.",
-      en: "Rihat Sax Quartet joins the KYRUMA archive with an initial case page based only on verifiable public evidence.",
+      es: "Rihat Sax Quartet está incorporado al archivo interno de KYRUMA con una ficha de trabajo basada únicamente en evidencia verificable y todavía no publicada.",
+      en: "Rihat Sax Quartet is included in KYRUMA’s internal archive with a working record based only on verifiable evidence and not yet published.",
     },
     context: {
       es: "Rihat Sax Quartet es una agrupación formada en el Real Conservatorio Superior de Música Victoria Eugenia de Granada, con actividad concertística documentada en la ciudad.",
       en: "Rihat Sax Quartet is an ensemble formed at Granada's Real Conservatorio Superior de Música Victoria Eugenia, with documented concert activity in the city.",
     },
     direction: {
-      es: "La ficha se publica como capítulo abierto. El alcance creativo de KYRUMA, los materiales visuales y los entregables se incorporarán cuando exista evidencia aprobada para mostrarlos.",
-      en: "This case is published as an open chapter. KYRUMA's creative scope, visual materials and deliverables will be added once approved evidence is available.",
+      es: "La ficha permanece en preparación y en HOLD. El alcance creativo de KYRUMA, los materiales visuales y los entregables solo se incorporarán cuando exista evidencia y permiso aprobados.",
+      en: "The record remains in preparation and on HOLD. KYRUMA's creative scope, visual materials and deliverables will only be added once evidence and permission are approved.",
     },
     services: {
       es: ["Documentación de proyecto", "Dirección pendiente de publicación"],
@@ -110,8 +113,9 @@ export const workCases: readonly WorkCase[] = [
     publicId: "KYR-002",
     client: "Magic By Whyso",
     publicUrl: "https://magicbywhyso.kyruma.com",
-    updatedAt: "2026-08-30",
-    status: "active",
+    updatedAt: "2026-10-07",
+    status: "completed",
+    publication: "public",
     headline: { es: "Magic By Whyso", en: "Magic By Whyso" },
     intro: {
       es: "Una marca de experiencias de viaje construyendo una expresión propia y una forma más clara de convertir interés en reserva.",
@@ -122,48 +126,49 @@ export const workCases: readonly WorkCase[] = [
       en: "Travel experiences",
     },
     project: {
-      es: "Identidad y experiencia web",
-      en: "Identity and web experience",
+      es: "Dirección digital y experiencia web",
+      en: "Digital direction and web experience",
     },
     summary: {
-      es: "Una colaboración activa para ordenar la expresión de marca y convertirla en una experiencia digital clara, reconocible y preparada para reservas.",
-      en: "An active collaboration to shape the brand expression and turn it into a clear, recognizable digital experience built around bookings.",
+      es: "Un proyecto entregado para ordenar materiales de marca existentes y convertirlos en una experiencia digital clara, reconocible y preparada para reservas.",
+      en: "A delivered project that organised existing brand materials into a clear, recognizable digital experience built around bookings.",
     },
     context: {
       es: "Magic By Whyso llega con una identidad en desarrollo, materiales de marca, referencias visuales y un flujo de reservas que deben convivir dentro de una misma experiencia.",
       en: "Magic By Whyso brings together an evolving identity, brand materials, visual references and a booking flow that need to work as one experience.",
     },
     direction: {
-      es: "KYRUMA está conectando Discovery, dirección creativa, identidad y diseño web en un sistema coherente. La web continúa en desarrollo y el caso crecerá a medida que existan entregables y resultados verificables.",
-      en: "KYRUMA is connecting Discovery, creative direction, identity and web design into one coherent system. The website remains in progress and this case will grow as verified deliverables and outcomes become available.",
+      es: "KYRUMA conectó Discovery, dirección creativa y diseño web alrededor de una identidad y materiales de marca preexistentes del cliente. El caso se publica únicamente dentro de ese alcance documentado: no atribuimos a KYRUMA el logo ni la identidad original.",
+      en: "KYRUMA connected Discovery, creative direction and web design around the client’s pre-existing identity and brand materials. This case is published only within that documented scope: KYRUMA does not claim authorship of the original logo or identity.",
     },
     services: {
-      es: ["Estrategia de marca", "Dirección visual", "Experiencia web", "Flujo de reservas"],
-      en: ["Brand strategy", "Visual direction", "Web experience", "Booking flow"],
+      es: ["Discovery", "Dirección creativa", "Experiencia web", "Flujo de reservas"],
+      en: ["Discovery", "Creative direction", "Web experience", "Booking flow"],
     },
     evidence: {
-      es: ["Discovery recibido", "Materiales de identidad y referencias revisados", "Dirección creativa definida", "Diseño web en curso"],
-      en: ["Discovery received", "Identity materials and references reviewed", "Creative direction defined", "Web design in progress"],
+      es: ["Discovery recibido", "Materiales de identidad aportados por el cliente revisados", "Dirección creativa definida", "Web y activos digitales entregados"],
+      en: ["Discovery received", "Client-provided identity materials reviewed", "Creative direction defined", "Web and digital assets delivered"],
     },
     next: {
-      es: "La dirección creativa y el diseño web avanzan en paralelo. El caso se ampliará con entregables aprobados y evidencia de lanzamiento.",
-      en: "Creative direction and web design are progressing together. The case will expand with approved deliverables and launch evidence.",
+      es: "El proyecto está entregado. Este caso permanece deliberadamente limitado a trabajo y entregables verificables; no publicamos métricas de rendimiento que no estén documentadas.",
+      en: "The project is delivered. This case is deliberately limited to verifiable work and deliverables; no undocumented performance metrics are published.",
     },
   },
   {
     slug: "raul-marques-de-la-torre",
-    publicId: "KYR-003",
+    publicId: "KYR-001",
     client: "Raúl Marqués de la Torre",
     publicUrl: "https://raulmarquesdelatorre.com",
     updatedAt: "2026-09-01",
     status: "active",
+    publication: "public",
     headline: {
       es: "Raúl Marqués de la Torre",
       en: "Raúl Marqués de la Torre",
     },
     intro: {
-      es: "Una práctica creativa independiente donde música, estilo y cultura se convierten en una identidad editorial reconocible.",
-      en: "An independent creative practice where music, style and culture become a recognizable editorial identity.",
+      es: "Un proyecto cliente founder-controlled, impulsado por el fundador de KYRUMA, donde música, estilo y cultura se articulan como una identidad editorial reconocible.",
+      en: "A founder-controlled client project where music, style and culture are shaped into a recognizable editorial identity.",
     },
     sector: {
       es: "Marca personal y cultura",
@@ -174,12 +179,12 @@ export const workCases: readonly WorkCase[] = [
       en: "Web, brand and social media",
     },
     summary: {
-      es: "Una colaboración activa para articular RMT como sistema de marca, experiencia web y presencia social conectada.",
-      en: "An active collaboration shaping RMT as a connected brand system, web experience and social presence.",
+      es: "Un proyecto cliente founder-controlled que desarrolla RMT como sistema de marca, experiencia web y presencia social conectada.",
+      en: "A founder-controlled client project developing RMT as a connected brand system, web experience and social presence.",
     },
     context: {
-      es: "RMT reúne una práctica personal en torno a la música, el estilo, los viajes y la cultura. El reto es dar continuidad a esa mirada entre la identidad, la web y cada canal social.",
-      en: "RMT brings together a personal practice around music, style, travel and culture. The challenge is to carry that point of view consistently across the identity, the website and every social channel.",
+      es: "RMT reúne una práctica personal en torno a la música, el estilo, los viajes y la cultura. Es un cliente founder-controlled de KYRUMA y permite demostrar proceso, criterio y sistema, pero no se presenta como validación de un cliente externo independiente.",
+      en: "RMT brings together a personal practice around music, style, travel and culture. It is a founder-controlled KYRUMA client and demonstrates process, judgement and system thinking, but is not presented as independent external-client validation.",
     },
     direction: {
       es: "KYRUMA está desarrollando una expresión editorial coherente bajo la idea «Process. Passion. Purpose.», con una web-archivo activa y un sistema de contenidos para Instagram, TikTok, YouTube y Facebook.",
@@ -205,6 +210,8 @@ export const workCases: readonly WorkCase[] = [
     ],
   },
 ] as const;
+
+export const workCases: readonly WorkCase[] = allWorkCases.filter((item) => item.publication === "public");
 
 export function getWorkCase(slug: string): WorkCase | undefined {
   return workCases.find((item) => item.slug === slug);

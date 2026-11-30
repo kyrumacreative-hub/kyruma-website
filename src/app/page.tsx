@@ -47,12 +47,12 @@ const copy = {
       body: "La colección de KYRUMA reúne identidad, cultura, música y experiencias digitales en una página dedicada, con una ficha propia para cada colaboración.",
       note: "Sin métricas inventadas. Sin resultados inflados. La evidencia también construye confianza.",
       cta: "Explorar todos los proyectos",
-      count: "Cuatro proyectos documentados",
+      count: "Casos publicados solo tras superar nuestro estándar de evidencia",
     },
     systems: {
       label: "SYSTEMS & AI",
-      title: "La estrategia define. La identidad expresa. Digital crea la experiencia. Los sistemas ayudan a escalarla.",
-      body: "Cuando aporta valor real, conectamos procesos, automatización e IA con el ecosistema de marca. La tecnología permanece detrás de la experiencia: útil, integrada e invisible.",
+      title: "La estrategia define la dirección. Los sistemas solo entran cuando mejoran la experiencia.",
+      body: "KYRUMA define el problema, la lógica y la experiencia. Cuando el proyecto necesita agentes, automatizaciones, integraciones o infraestructura especializada, coordinamos la implementación técnica adecuada. La tecnología es un medio, no una línea de servicio aislada.",
     },
     closing: {
       label: "UNA CONVERSACIÓN PUEDE SER EL PRINCIPIO",
@@ -64,7 +64,7 @@ const copy = {
       company: "Empresa",
       email: "Email profesional",
       help: "¿En qué podemos ayudarte?",
-      helpOptions: ["Estrategia", "Identidad", "Experiencia Digital", "Systems & AI", "Necesito orientación"],
+      helpOptions: ["Estrategia", "Identidad", "Experiencia Digital", "Necesito orientación"],
       collaboration: "¿Qué tipo de colaboración estás buscando?",
       collaborationOptions: ["Creative Partnership · colaboración continuada", "Proyecto específico", "Por definir juntos"],
       need: "Cuéntanos sobre tu empresa y qué quieres conseguir",
@@ -74,7 +74,7 @@ const copy = {
       successBody: "Gracias por confiar en KYRUMA. Revisa tu bandeja de entrada: acabamos de enviarte una confirmación.",
       error: "No hemos podido enviar tu consulta. Inténtalo de nuevo o escríbenos a hello@kyruma.com.",
       privacy: "Acepto que KYRUMA utilice estos datos para responder a mi consulta.",
-      newsletter: "Quiero recibir ocasionalmente perspectivas y novedades de KYRUMA por email. Puedo darme de baja en cualquier momento.",
+      newsletter: "Quiero recibir KYRUMA / SIGNAL por email. Recibiré un correo independiente para confirmar la suscripción y podré darme de baja en cualquier momento.",
     },
   },
   en: {
@@ -117,12 +117,12 @@ const copy = {
       body: "KYRUMA's collection brings together identity, culture, music and digital experiences on a dedicated page, with an individual story for every collaboration.",
       note: "No invented metrics. No inflated outcomes. Evidence builds trust too.",
       cta: "Explore all projects",
-      count: "Four documented projects",
+      count: "Cases published only after passing our evidence standard",
     },
     systems: {
       label: "SYSTEMS & AI",
-      title: "Strategy defines. Identity expresses. Digital creates the experience. Systems help it scale.",
-      body: "When it creates real value, we connect processes, automation and AI to the brand ecosystem. Technology stays behind the experience: useful, integrated and invisible.",
+      title: "Strategy sets the direction. Systems only enter when they improve the experience.",
+      body: "KYRUMA defines the problem, logic and experience. When a project requires agents, automation, integrations or specialist infrastructure, we coordinate the right technical implementation. Technology is a means, not a standalone service line.",
     },
     closing: {
       label: "A CONVERSATION CAN BE THE BEGINNING",
@@ -134,7 +134,7 @@ const copy = {
       company: "Company",
       email: "Work email",
       help: "How can we help?",
-      helpOptions: ["Strategy", "Identity", "Digital Experience", "Systems & AI", "I need guidance"],
+      helpOptions: ["Strategy", "Identity", "Digital Experience", "I need guidance"],
       collaboration: "What kind of collaboration are you looking for?",
       collaborationOptions: ["Creative Partnership · ongoing collaboration", "Specific project", "To define together"],
       need: "Tell us about your company and what you want to achieve",
@@ -144,7 +144,7 @@ const copy = {
       successBody: "Thank you for trusting KYRUMA. Check your inbox: we have just sent you a confirmation.",
       error: "We could not send your enquiry. Please try again or email us at hello@kyruma.com.",
       privacy: "I agree that KYRUMA may use this information to respond to my enquiry.",
-      newsletter: "I would like to occasionally receive perspectives and news from KYRUMA by email. I can unsubscribe at any time.",
+      newsletter: "I want to receive KYRUMA / SIGNAL by email. I will receive a separate email to confirm my subscription and can unsubscribe at any time.",
     },
   },
 } as const;
@@ -223,6 +223,7 @@ export default function Home() {
               <div className="flex flex-wrap gap-6 md:col-span-5 md:justify-end">
                 <a className="button-primary" href="#contact" onClick={() => trackMarketingEvent("hero_cta", { placement: "hero" })}>{t.hero.cta}<span>→</span></a>
                 <a className="text-link" href="#perspective">{t.hero.explore}<span>↓</span></a>
+                <a className="text-link" href="/express/servicios" onClick={() => trackMarketingEvent("hero_cta", { placement: "hero_express" })}>{language === "es" ? "KYRUMA Express desde 25 €" : "KYRUMA Express from €25"}<span>→</span></a>
               </div>
             </div>
           </div>

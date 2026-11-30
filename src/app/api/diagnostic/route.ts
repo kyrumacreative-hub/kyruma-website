@@ -1,11 +1,10 @@
-import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { diagnosticQuestions, diagnosticResult } from "@/data/perceptionDiagnostic";
 import { capturePublicLead } from "@/features/operating-layer/server/leadFunnel";
 import { sendMetaConversion } from "@/features/marketing/metaCapi";
 import { enforcePublicRequestGuard, PublicRateLimitError } from "@/features/security/server/publicRequestGuard";
 import { PublicRequestError, assertPublicMutationEnvironment, readLimitedJson } from "@/features/security/server/publicRequestPolicy";
-import { prisma } from "@/lib/prisma";
+import { requestSignalSubscription } from "@/features/signal/server/subscriptionService";
 
 export const runtime = "nodejs";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -48,12 +47,7 @@ export async function POST(request: NextRequest) {
     const result = diagnosticResult(score, language);
     await capturePublicLead({ submissionId, email, contactName: name, company, serviceInterest: "Diagnóstico de percepción", collaboration: "Por definir" });
     if (newsletter) {
-      const now = new Date();
-      await prisma.newsletterSubscription.upsert({
-        where: { email },
-        create: { id: randomUUID(), email, firstName: name, locale: language, source: "diagnostic", status: "subscribed", consentedAt: now, updatedAt: now },
-        update: { firstName: name, locale: language, source: "diagnostic", status: "subscribed", consentedAt: now, updatedAt: now },
-      });
+      await requestSignalSubscription({ email, language, source: "diagnostic" });
     }
 
     const safe = { name: escapeHtml(name), company: escapeHtml(company), email: escapeHtml(email), title: escapeHtml(result.title), body: escapeHtml(result.body) };

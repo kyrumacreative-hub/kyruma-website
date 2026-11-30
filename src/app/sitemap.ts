@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { workCases } from "@/data/work";
-import { insights } from "@/data/insights";
+import { authorityInsights } from "@/data/insights";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.kyruma.com";
@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
-    ...["brand-strategy", "visual-identity", "web-experience", "ai-systems"].map((slug) => ({
+    ...["brand-strategy", "visual-identity", "web-experience"].map((slug) => ({
       url: `${baseUrl}/services/${slug}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
@@ -48,7 +48,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    ...insights.map((insight) => ({
+    {
+      url: `${baseUrl}/signal`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    ...authorityInsights.map((insight) => ({
       url: `${baseUrl}/insights/${insight.slug}`,
       lastModified: new Date(insight.publishedAt),
       changeFrequency: "monthly" as const,
@@ -71,12 +77,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/signal`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
     },
     {
       url: `${baseUrl}/express/instagram-reset`,

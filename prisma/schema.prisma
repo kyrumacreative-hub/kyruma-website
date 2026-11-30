@@ -7,19 +7,6 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model NewsletterSubscription {
-  id          String   @id
-  email       String   @unique
-  firstName   String?
-  locale      String
-  source      String
-  status      String
-  consentedAt DateTime
-  updatedAt   DateTime
-
-  @@index([status, consentedAt])
-}
-
 model Lead {
   id               String          @id
   organizationId   String
@@ -47,6 +34,9 @@ model LeadIntake {
   serviceInterest      String
   collaboration        String
   source               String
+  privacyAcceptedAt    DateTime?
+  newsletterOptIn      Boolean   @default(false)
+  newsletterRequestedAt DateTime?
   createdAt            DateTime
   updatedAt            DateTime
   discoveryStartedAt   DateTime?
@@ -55,6 +45,24 @@ model LeadIntake {
 
   @@index([normalizedEmail, createdAt])
   @@index([organizationId, createdAt])
+}
+
+model NewsletterSubscriber {
+  id              String    @id
+  email           String
+  normalizedEmail String    @unique
+  language        String
+  source          String
+  status          String
+  consentVersion  String
+  consentText     String
+  requestedAt     DateTime
+  confirmedAt     DateTime?
+  unsubscribedAt  DateTime?
+  createdAt       DateTime
+  updatedAt       DateTime
+
+  @@index([status, requestedAt])
 }
 
 model Ownership {
@@ -420,6 +428,23 @@ model FoundationMembership {
   @@index([userId, status])
   @@index([organizationId, status])
   @@index([partnerId, workspaceId, status])
+}
+
+model AccessRequest {
+  id              String   @id
+  userId          String   @unique
+  email           String
+  normalizedEmail String
+  displayName     String?
+  status          String
+  requestedAt     DateTime
+  updatedAt       DateTime
+  resolvedAt      DateTime?
+  resolvedBy      String?
+  workspaceId     String?
+
+  @@index([status, requestedAt])
+  @@index([normalizedEmail, status])
 }
 
 model AccessInvitation {

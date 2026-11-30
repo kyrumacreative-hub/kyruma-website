@@ -8,8 +8,8 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { trackMarketingEvent } from "@/features/marketing/MarketingScripts";
 
 const copy = {
-  es: { approach: "Enfoque", services: "Qué hacemos", method: "Método", work: "Trabajo", diagnostic: "Diagnóstico", express: "Express", shop: "Tienda", clientAccess: "Acceso clientes", cta: "Iniciar conversación" },
-  en: { approach: "Approach", services: "What we do", method: "Method", work: "Work", diagnostic: "Diagnostic", express: "Express", shop: "Shop", clientAccess: "Client access", cta: "Start conversation" },
+  es: { approach: "Enfoque", services: "Qué hacemos", method: "Método", work: "Trabajo", insights: "Insights", diagnostic: "Diagnóstico", express: "Express", shop: "Tienda", clientAccess: "Acceso clientes", cta: "Iniciar conversación" },
+  en: { approach: "Approach", services: "What we do", method: "Method", work: "Work", insights: "Insights", diagnostic: "Diagnostic", express: "Express", shop: "Shop", clientAccess: "Client access", cta: "Start conversation" },
 } as const;
 
 export default function Navbar() {
@@ -32,7 +32,7 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const links = [[t.approach, "/#perspective"], [t.services, "/#capabilities"], [t.method, "/#method"], [t.work, "/trabajos"]];
+  const links = [[t.approach, "/#perspective"], [t.services, "/#capabilities"], [t.method, "/#method"], [t.work, "/trabajos"], [t.insights, "/insights"]];
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 border-b transition-[transform,background-color,border-color] duration-300 ${visible ? "translate-y-0" : "-translate-y-full"} ${scrolled ? "border-[var(--border)] bg-[var(--background)]/88 backdrop-blur-xl" : "border-transparent bg-transparent"}`}>

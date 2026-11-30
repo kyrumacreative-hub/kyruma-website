@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { Prisma } from "@prisma/client";
 import { clerkClient } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
+import type { Role } from "@/features/identity/domain/capabilities";
 import {
   parseExternalResourceUrl,
   type ExternalResourceProvider,
@@ -377,5 +378,329 @@ export async function issuePartnerInvitation(formData: FormData): Promise<void> 
 
   redirect(
     `/access/admin?delivery=${deliveryState}&invitationId=${encodeURIComponent(result.invitationId)}${error}`,
+  );
+}
+
+
+export async function approveAccessRequest(formData: FormData): Promise<void> {
+  const requestId = String(formData.get("requestId") ?? "").trim();
+  const workspaceId = String(formData.get("workspaceId") ?? "").trim();
+
+  if (!requestId || !workspaceId) {
+    throw new Error("ACCESS_REQUEST_APPROVAL_INPUT_REQUIRED");
+  }
+
+  let actor = await requireCurrentActor();
+  requireInternalAdmin(actor);
+
+  const [accessRequest, workspace] = await Promise.all([
+    prisma.accessRequest.findUnique({
+      where: { id: requestId },
+      select: {
+        id: true,
+        email: true,
+        status: true,
+      },
+    }),
+    prisma.workspace.findUnique({
+      where: { id: workspaceId },
+      select: {
+        id: true,
+        organizationId: true,
+        partnerId: true,
+        status: true,
+      },
+    }),
+  ]);
+
+  if (!accessRequest) throw new Error("ACCESS_REQUEST_NOT_FOUND");
+  if (accessRequest.status !== "pending") {
+    throw new Error("ACCESS_REQUEST_NOT_PENDING");
+  }
+  if (!workspace) throw new Error("ACCESS_WORKSPACE_NOT_FOUND");
+  if (workspace.status !== "active") {
+    throw new Error("ACCESS_WORKSPACE_NOT_ACTIVE");
+  }
+
+  await ensureOrganizationAdminMembership(actor, workspace.organizationId);
+  actor = await requireCurrentActor();
+
+  const inviteUser = createInvitePartnerUseCase();
+  const result = await inviteUser.execute(actor, {
+    email: accessRequest.email,
+    role: "partner",
+    scope: {
+      organizationId: workspace.organizationId,
+      partnerId: workspace.partnerId,
+      workspaceId: workspace.id,
+    },
+    correlationId: randomUUID(),
+    expiresAt: new Date(Date.now() + INVITATION_LIFETIME_MS),
+  });
+
+  const worker = createInvitationWorker();
+  await worker.dispatch.execute({
+    workerId: `access-request:${result.eventId}`,
+    limit: 25,
+  });
+  await worker.process.execute({
+    workerId: `access-request:${result.eventId}`,
+    limit: 25,
+  });
+
+  const eventStatus = await worker.status(result.eventId, workspace.organizationId);
+  const delivery = eventStatus?.deliveries.find(
+    (item) =>
+      item.consumer === "access" &&
+      item.handler === "deliver-partner-invitation",
+  );
+  const deliveryState =
+    delivery?.status === "processed"
+      ? "sent"
+      : delivery?.status === "dead_lettered"
+        ? "failed"
+        : "queued";
+
+  if (deliveryState !== "failed") {
+    await prisma.accessRequest.update({
+      where: { id: accessRequest.id },
+      data: {
+        status: "invited",
+        resolvedAt: new Date(),
+        resolvedBy: actor.user.id,
+        workspaceId: workspace.id,
+        updatedAt: new Date(),
+      },
+    });
+  }
+
+  const error =
+    deliveryState === "failed" && delivery?.errorCode
+      ? `&error=${encodeURIComponent(delivery.errorCode)}`
+      : "";
+
+  redirect(
+    `/access/admin?requestApproved=${deliveryState === "failed" ? "0" : "1"}&delivery=${deliveryState}&invitationId=${encodeURIComponent(result.invitationId)}${error}`,
+  );
+}
+
+
+export async function reissuePartnerInvitation(formData: FormData): Promise<void> {
+  const invitationId = String(formData.get("invitationId") ?? "").trim();
+  if (!invitationId) {
+    throw new Error("ACCESS_INVITATION_REISSUE_INPUT_REQUIRED");
+  }
+
+  let actor = await requireCurrentActor();
+  requireInternalAdmin(actor);
+
+  const invitation = await prisma.accessInvitation.findUnique({
+    where: { id: invitationId },
+    select: {
+      id: true,
+      email: true,
+      role: true,
+      status: true,
+      providerId: true,
+      acceptedAt: true,
+      organizationId: true,
+      partnerId: true,
+      workspaceId: true,
+    },
+  });
+
+  if (!invitation) throw new Error("ACCESS_INVITATION_NOT_FOUND");
+  if (invitation.status !== "pending" || invitation.acceptedAt) {
+    throw new Error("ACCESS_INVITATION_NOT_REISSUABLE");
+  }
+  if (!invitation.workspaceId || !invitation.partnerId) {
+    throw new Error("ACCESS_INVITATION_SCOPE_INVALID");
+  }
+
+  const workspace = await prisma.workspace.findUnique({
+    where: { id: invitation.workspaceId },
+    select: {
+      id: true,
+      organizationId: true,
+      partnerId: true,
+      status: true,
+    },
+  });
+
+  if (!workspace) throw new Error("ACCESS_WORKSPACE_NOT_FOUND");
+  if (
+    workspace.status !== "active" ||
+    workspace.organizationId !== invitation.organizationId ||
+    workspace.partnerId !== invitation.partnerId
+  ) {
+    throw new Error("ACCESS_INVITATION_SCOPE_MISMATCH");
+  }
+
+  await ensureOrganizationAdminMembership(actor, workspace.organizationId);
+  actor = await requireCurrentActor();
+
+  if (invitation.providerId) {
+    const clerk = await clerkClient();
+    try {
+      await clerk.invitations.revokeInvitation(invitation.providerId);
+    } catch {
+      throw new Error("ACCESS_INVITATION_PROVIDER_REVOKE_FAILED");
+    }
+  }
+
+  const revokedAt = new Date();
+  const revoked = await prisma.accessInvitation.updateMany({
+    where: {
+      id: invitation.id,
+      status: "pending",
+      acceptedAt: null,
+    },
+    data: {
+      status: "revoked",
+      deliveryStatus: "revoked",
+      revokedAt,
+    },
+  });
+
+  if (revoked.count !== 1) {
+    throw new Error("ACCESS_INVITATION_REISSUE_CONFLICT");
+  }
+
+  const inviteUser = createInvitePartnerUseCase();
+  const result = await inviteUser.execute(actor, {
+    email: invitation.email,
+    role: invitation.role as Role,
+    scope: {
+      organizationId: workspace.organizationId,
+      partnerId: workspace.partnerId,
+      workspaceId: workspace.id,
+    },
+    correlationId: randomUUID(),
+    expiresAt: new Date(Date.now() + INVITATION_LIFETIME_MS),
+  });
+
+  const worker = createInvitationWorker();
+  await worker.dispatch.execute({
+    workerId: `access-reissue:${result.eventId}`,
+    limit: 25,
+  });
+  await worker.process.execute({
+    workerId: `access-reissue:${result.eventId}`,
+    limit: 25,
+  });
+
+  const eventStatus = await worker.status(result.eventId, workspace.organizationId);
+  const delivery = eventStatus?.deliveries.find(
+    (item) =>
+      item.consumer === "access" &&
+      item.handler === "deliver-partner-invitation",
+  );
+  const deliveryState =
+    delivery?.status === "processed"
+      ? "sent"
+      : delivery?.status === "dead_lettered"
+        ? "failed"
+        : "queued";
+  const error =
+    deliveryState === "failed" && delivery?.errorCode
+      ? `&error=${encodeURIComponent(delivery.errorCode)}`
+      : "";
+
+  redirect(
+    `/access/admin?reissued=1&delivery=${deliveryState}&invitationId=${encodeURIComponent(result.invitationId)}${error}`,
+  );
+}
+
+
+export async function revokePartnerMembership(formData: FormData): Promise<void> {
+  const membershipId = String(formData.get("membershipId") ?? "").trim();
+  if (!membershipId) {
+    throw new Error("ACCESS_MEMBERSHIP_REVOKE_INPUT_REQUIRED");
+  }
+
+  const actor = await requireCurrentActor();
+  requireInternalAdmin(actor);
+
+  const membership = await prisma.foundationMembership.findUnique({
+    where: { id: membershipId },
+    select: {
+      id: true,
+      userId: true,
+      role: true,
+      status: true,
+      organizationId: true,
+      partnerId: true,
+      workspaceId: true,
+    },
+  });
+
+  if (!membership) throw new Error("ACCESS_MEMBERSHIP_NOT_FOUND");
+  if (membership.role !== "partner") {
+    throw new Error("ACCESS_MEMBERSHIP_REVOKE_ROLE_INVALID");
+  }
+  if (membership.status !== "active") {
+    throw new Error("ACCESS_MEMBERSHIP_NOT_ACTIVE");
+  }
+  if (!membership.workspaceId || !membership.partnerId) {
+    throw new Error("ACCESS_MEMBERSHIP_SCOPE_INVALID");
+  }
+  if (membership.userId === actor.user.id) {
+    throw new Error("ACCESS_MEMBERSHIP_SELF_REVOKE_DENIED");
+  }
+
+  const workspace = await prisma.workspace.findUnique({
+    where: { id: membership.workspaceId },
+    select: {
+      id: true,
+      organizationId: true,
+      partnerId: true,
+    },
+  });
+
+  if (
+    !workspace ||
+    workspace.organizationId !== membership.organizationId ||
+    workspace.partnerId !== membership.partnerId
+  ) {
+    throw new Error("ACCESS_MEMBERSHIP_SCOPE_MISMATCH");
+  }
+
+  const revokedAt = new Date();
+  await prisma.$transaction(async (db) => {
+    const revoked = await db.foundationMembership.updateMany({
+      where: {
+        id: membership.id,
+        status: "active",
+        role: "partner",
+      },
+      data: {
+        status: "revoked",
+        revokedAt,
+      },
+    });
+
+    if (revoked.count !== 1) {
+      throw new Error("ACCESS_MEMBERSHIP_REVOKE_CONFLICT");
+    }
+
+    const removed = await db.workspaceMember.updateMany({
+      where: {
+        membershipId: membership.id,
+        workspaceId: membership.workspaceId!,
+        status: "active",
+      },
+      data: {
+        status: "removed",
+        removedAt: revokedAt,
+      },
+    });
+
+    if (removed.count !== 1) {
+      throw new Error("ACCESS_WORKSPACE_MEMBER_REVOKE_CONFLICT");
+    }
+  });
+
+  redirect(
+    `/access/admin?membershipRevoked=1&workspaceId=${encodeURIComponent(membership.workspaceId)}`,
   );
 }
