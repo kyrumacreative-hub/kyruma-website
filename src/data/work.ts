@@ -26,88 +26,154 @@ export interface WorkCase {
 
 const allWorkCases: readonly WorkCase[] = [
   {
-    slug: "pequenas-luces",
-    publicId: "KYR-003",
-    client: "Pequeñas Luces",
-    publicUrl: "https://open.spotify.com/show/48FjmoOG82T6G9jsloYyFC",
-    updatedAt: "2026-10-04",
-    status: "active",
-    publication: "hold",
-    headline: { es: "Pequeñas Luces", en: "Pequeñas Luces" },
-    intro: {
-      es: "Un podcast infantil que cuenta la fe con la espontaneidad, la alegría y la mirada de sus jóvenes protagonistas.",
-      en: "A children's podcast sharing faith through the spontaneity, joy and perspective of its young hosts.",
+    "updatedAt": "2026-12-04",
+    "status": "active",
+    "publication": "public",
+    "slug": "pequenas-luces",
+    "publicId": "KYR-003",
+    "client": "Pequeñas Luces",
+    "publicUrl": "https://pequenasluces.kyruma.com/",
+    "headline": {
+      "es": "Pequeñas Luces",
+      "en": "Pequeñas Luces"
     },
-    sector: { es: "Podcast y comunidad", en: "Podcast and community" },
-    project: { es: "Experiencia web editorial", en: "Editorial web experience" },
-    summary: {
-      es: "Un proyecto cliente en fase de Discovery para reunir episodios, historias y comunidad alrededor del podcast Pequeñas Luces. La fase actual está a la espera de continuación.",
-      en: "A client project in Discovery focused on bringing together episodes, stories and community around the Pequeñas Luces podcast. The current phase is awaiting continuation.",
+    "intro": {
+      "es": "El podcast de las niñas de catequesis de Morata de Tajuña, con una web para encontrar episodios, historias y actividades en familia.",
+      "en": "A podcast from the catechesis group in Morata de Tajuña, with a website where families can find episodes, stories and activities."
     },
-    context: {
-      es: "Pequeñas Luces nace del grupo de postcomunión de la Parroquia Nuestra Señora de la Concepción de Morata de Tajuña. Hoy vive principalmente en el podcast y en redes sociales.",
-      en: "Pequeñas Luces grew from the post-communion group at Nuestra Señora de la Concepción parish in Morata de Tajuña. Today it lives primarily through its podcast and social channels.",
+    "sector": {
+      "es": "Podcast y cultura local",
+      "en": "Podcast and local culture"
     },
-    direction: {
-      es: "La dirección de trabajo desarrollada por KYRUMA plantea un pequeño magazine vivo —podcast, blog, comunidad y newsletter— respetando su identidad alegre y evitando una expresión institucional. El alcance publicado seguirá condicionado por evidencia y permiso.",
-      en: "KYRUMA’s working direction proposes a lively small magazine — podcast, blog, community and newsletter — preserving its joyful identity and avoiding an institutional tone. Any published scope remains subject to evidence and permission.",
+    "project": {
+      "es": "Experiencia web editorial",
+      "en": "Editorial web experience"
     },
-    services: {
-      es: ["Arquitectura de contenidos", "Experiencia web", "Podcast", "Blog editorial", "Comunidad y newsletter"],
-      en: ["Content architecture", "Web experience", "Podcast", "Editorial blog", "Community and newsletter"],
+    "summary": {
+      "es": "Una colaboración web para conectar el archivo del podcast con una guía de Adviento y un boletín pensado para las familias.",
+      "en": "A website collaboration connecting the podcast archive with an Advent guide and a newsletter for families."
     },
-    evidence: {
-      es: ["Cliente KYR-003 confirmado", "Discovery recibido", "Podcast oficial activo en Spotify", "Dirección de identidad/web documentada"],
-      en: ["KYR-003 client status confirmed", "Discovery received", "Official podcast active on Spotify", "Identity/web direction documented"],
+    "context": {
+      "es": "El podcast nació en la parroquia de Morata de Tajuña. La web reúne en un solo lugar las historias y episodios para que las familias puedan descubrirlos, escucharlos y compartirlos.",
+      "en": "The podcast began at the parish in Morata de Tajuña. The site gives families one place to discover, listen to and share episodes and stories."
     },
-    next: {
-      es: "La siguiente fase se reanudará cuando Pequeñas Luces confirme la continuación. El caso permanece en HOLD para portfolio hasta registrar permiso y evidencia suficiente.",
-      en: "The next phase will resume when Pequeñas Luces confirms continuation. The case remains on HOLD for portfolio use until permission and sufficient evidence are recorded.",
+    "direction": {
+      "es": "La guía de Adviento reúne tres episodios del archivo y cuatro actividades para casa. Está enlazada desde la portada y lleva al podcast y al boletín, sin sustituir sus canales de escucha.",
+      "en": "The Advent guide links from the homepage to three episodes, four activities for home and the newsletter, without replacing the show’s listening channels."
     },
-    socialLinks: [
-      { label: "Spotify", url: "https://open.spotify.com/show/48FjmoOG82T6G9jsloYyFC" },
-      { label: "Canales oficiales", url: "https://linktr.ee/peque.luces" },
-    ],
+    "services": {
+      "es": [
+        "Arquitectura de contenidos",
+        "Guía editorial",
+        "Experiencia web"
+      ],
+      "en": [
+        "Content architecture",
+        "Editorial guide",
+        "Web experience"
+      ]
+    },
+    "evidence": {
+      "es": [
+        "Web y archivo de episodios",
+        "Guía de Adviento en familia publicada",
+        "Página de boletín actualizada"
+      ],
+      "en": [
+        "Website and episode archive",
+        "Published Advent guide for families",
+        "Updated newsletter page"
+      ]
+    },
+    "next": {
+      "es": "La web puede crecer con nuevas guías a partir del archivo. Mediremos el descubrimiento y la escucha cuando haya datos disponibles.",
+      "en": "The site can grow with new guides drawn from the archive. We will measure discovery and listening when data is available."
+    },
+    "socialLinks": [
+      {
+        "label": "Guía de Adviento",
+        "url": "https://pequenasluces.kyruma.com/adviento"
+      },
+      {
+        "label": "Spotify",
+        "url": "https://open.spotify.com/show/48FjmoOG82T6G9jsloYyFC"
+      }
+    ]
   },
   {
-    slug: "rihat-sax-quartet",
-    publicId: "KYR-004",
-    client: "Rihat Sax Quartet",
-    publicUrl: "https://museosanjuandedios.es/index.php?id=345&seccion=actividades",
-    updatedAt: "2026-10-04",
-    status: "active",
-    publication: "hold",
-    headline: { es: "Rihat Sax Quartet", en: "Rihat Sax Quartet" },
-    intro: {
-      es: "Cuatro saxofones, una formación común y una presencia musical que encuentra su fuerza en el conjunto.",
-      en: "Four saxophones, a shared musical background and a stage presence shaped by the strength of the ensemble.",
+    "updatedAt": "2026-12-04",
+    "status": "active",
+    "publication": "public",
+    "slug": "rihat-sax-quartet",
+    "publicId": "KYR-004",
+    "client": "Rihat Sax Quartet",
+    "publicUrl": "https://rihatsaxquartet.kyruma.com/",
+    "headline": {
+      "es": "Rihat Sax Quartet",
+      "en": "Rihat Sax Quartet"
     },
-    sector: { es: "Música y cultura", en: "Music and culture" },
-    project: { es: "Proyecto en documentación", en: "Project being documented" },
-    summary: {
-      es: "Rihat Sax Quartet está incorporado al archivo interno de KYRUMA con una ficha de trabajo basada únicamente en evidencia verificable y todavía no publicada.",
-      en: "Rihat Sax Quartet is included in KYRUMA’s internal archive with a working record based only on verifiable evidence and not yet published.",
+    "intro": {
+      "es": "Una web en castellano para presentar la música y la actividad de un cuarteto de saxofones con sede en Granada.",
+      "en": "A Spanish-language website presenting the music and performances of a saxophone quartet based in Granada."
     },
-    context: {
-      es: "Rihat Sax Quartet es una agrupación formada en el Real Conservatorio Superior de Música Victoria Eugenia de Granada, con actividad concertística documentada en la ciudad.",
-      en: "Rihat Sax Quartet is an ensemble formed at Granada's Real Conservatorio Superior de Música Victoria Eugenia, with documented concert activity in the city.",
+    "sector": {
+      "es": "Música y cultura",
+      "en": "Music and culture"
     },
-    direction: {
-      es: "La ficha permanece en preparación y en HOLD. El alcance creativo de KYRUMA, los materiales visuales y los entregables solo se incorporarán cuando exista evidencia y permiso aprobados.",
-      en: "The record remains in preparation and on HOLD. KYRUMA's creative scope, visual materials and deliverables will only be added once evidence and permission are approved.",
+    "project": {
+      "es": "Portfolio musical y programación",
+      "en": "Music portfolio and concert programming"
     },
-    services: {
-      es: ["Documentación de proyecto", "Dirección pendiente de publicación"],
-      en: ["Project documentation", "Direction pending publication"],
+    "summary": {
+      "es": "Una colaboración web que reúne información del cuarteto y da a Ciudades 2027 una página para quienes programan conciertos.",
+      "en": "A website collaboration presenting the quartet and giving concert programmers a dedicated page for its Ciudades 2027 programme."
     },
-    evidence: {
-      es: ["Agrupación vinculada al RCSM Victoria Eugenia", "Actividad concertística pública documentada", "Proyecto incorporado al archivo KYRUMA"],
-      en: ["Ensemble linked to RCSM Victoria Eugenia", "Documented public concert activity", "Project added to the KYRUMA archive"],
+    "context": {
+      "es": "Un programador necesita entender el proyecto artístico, consultar el repertorio y encontrar un canal de contacto. Esa información se organizó para que también pueda consultarse en la web.",
+      "en": "Concert programmers need to understand the artistic project, review the repertoire and find a contact channel. The site makes that information easy to consult."
     },
-    next: {
-      es: "Completaremos este caso con el alcance, la dirección visual y los entregables aprobados del proyecto, sin adelantar información no verificada.",
-      en: "We will complete this case with the project's approved scope, visual direction and deliverables, without anticipating unverified information.",
+    "direction": {
+      "es": "La ficha de Ciudades mantiene las obras y los 56 minutos del programa. Desde Música y Contacto se puede consultar el repertorio o solicitar el dossier. La obra artística y la identidad del cuarteto no se atribuyen a KYRUMA.",
+      "en": "The Ciudades page preserves the works and 56-minute duration. Visitors can reach the programme from Music and Contact, then request the dossier. KYRUMA does not claim authorship of the quartet’s artistic work or identity."
     },
+    "services": {
+      "es": [
+        "Arquitectura de contenidos",
+        "Experiencia web",
+        "Ficha para programación cultural"
+      ],
+      "en": [
+        "Content architecture",
+        "Web experience",
+        "Concert programme page"
+      ]
+    },
+    "evidence": {
+      "es": [
+        "Web independiente publicada",
+        "Programa Ciudades 2027 en la web",
+        "Repertorio, duración y contacto público"
+      ],
+      "en": [
+        "Published standalone website",
+        "Ciudades 2027 programme page",
+        "Repertoire, duration and public contact"
+      ]
+    },
+    "next": {
+      "es": "Actualizar el repertorio y las actuaciones cuando el cuarteto confirme nuevos materiales.",
+      "en": "Update the repertoire and performances when the quartet confirms new materials."
+    },
+    "socialLinks": [
+      {
+        "label": "Programa Ciudades 2027",
+        "url": "https://rihatsaxquartet.kyruma.com/ciudades/"
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/rihatquartet/"
+      }
+    ]
   },
   {
     slug: "magic-by-whyso",
