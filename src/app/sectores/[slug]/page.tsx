@@ -51,6 +51,18 @@ export default async function SegmentPage({ params }: { params: Promise<{ slug: 
         </aside>
       )}
       <section className="section"><div className="site-container grid gap-10 md:grid-cols-12 md:items-end"><div className="md:col-span-8"><p className="section-label">EVIDENCIA, NO PROMESAS<span className="accent-dot" /></p><p className="mt-8 max-w-3xl text-2xl font-light leading-[1.55]">{segment.proof}</p></div><div className="md:col-span-4 md:text-right"><Link href="/trabajos" className="button-primary inline-flex">Ver trabajo publicado <span>→</span></Link></div></div></section>
+      {segment.slug === "cultura-musica" && (
+        <section className="section surface-section" aria-labelledby="presupuesto-cultura">
+          <div className="site-container grid gap-8 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-8">
+              <p className="section-label">HABLEMOS DE TU PROYECTO<span className="accent-dot" /></p>
+              <h2 id="presupuesto-cultura" className="mt-7 text-4xl font-light tracking-[-.045em]">¿Qué necesitas comunicar?</h2>
+              <p className="mt-4 max-w-2xl leading-7 text-[var(--muted)]">Cuéntanos qué proyecto cultural o musical tienes entre manos, qué necesitas de nosotros (identidad, web o materiales de comunicación) y si hay una fecha que debamos tener en cuenta.</p>
+            </div>
+            <div className="md:col-span-4 md:text-right"><Link href="/#contact" className="button-primary inline-flex">Solicitar presupuesto <span aria-hidden="true">→</span></Link></div>
+          </div>
+        </section>
+      )}
     </main>
   );
 }
