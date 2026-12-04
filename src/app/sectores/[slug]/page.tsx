@@ -52,6 +52,25 @@ export default async function SegmentPage({ params }: { params: Promise<{ slug: 
       )}
       <section className="section"><div className="site-container grid gap-10 md:grid-cols-12 md:items-end"><div className="md:col-span-8"><p className="section-label">EVIDENCIA, NO PROMESAS<span className="accent-dot" /></p><p className="mt-8 max-w-3xl text-2xl font-light leading-[1.55]">{segment.proof}</p></div><div className="md:col-span-4 md:text-right"><Link href="/trabajos" className="button-primary inline-flex">Ver trabajo publicado <span>→</span></Link></div></div></section>
       {segment.slug === "cultura-musica" && (
+        <section className="section border-t border-[var(--border)]" aria-labelledby="webs-en-practica">
+          <div className="site-container">
+            <h2 id="webs-en-practica" className="text-4xl font-light tracking-[-.045em]">Webs en práctica</h2>
+            <div className="mt-8 grid gap-px bg-[var(--border)] md:grid-cols-2">
+              <article className="bg-[var(--surface)] p-7 md:p-9">
+                <h3 className="text-2xl font-light tracking-[-.035em]">Para artistas</h3>
+                <p className="mt-4 max-w-xl leading-7 text-[var(--muted)]">El portfolio de Raúl Marqués de la Torre reúne su trayectoria como saxofonista clásico, repertorio y materiales de prensa. Es un proyecto propio.</p>
+                <Link href="/trabajos/raul-marques-de-la-torre" className="text-link mt-6 inline-flex">Ver el portfolio de Raúl Marqués de la Torre <span aria-hidden="true">→</span></Link>
+              </article>
+              <article className="bg-[var(--surface)] p-7 md:p-9">
+                <h3 className="text-2xl font-light tracking-[-.035em]">Para grupos y programadores</h3>
+                <p className="mt-4 max-w-xl leading-7 text-[var(--muted)]">La web de Rihat Sax Quartet organiza la información del cuarteto y presenta su programa <em>Ciudades</em>. La colaboración se centró en la web, no en la identidad artística del grupo.</p>
+                <Link href="/trabajos/rihat-sax-quartet" className="text-link mt-6 inline-flex">Ver el caso Rihat Sax Quartet <span aria-hidden="true">→</span></Link>
+              </article>
+            </div>
+          </div>
+        </section>
+      )}
+      {segment.slug === "cultura-musica" && (
         <section className="section surface-section" aria-labelledby="presupuesto-cultura">
           <div className="site-container grid gap-8 md:grid-cols-12 md:items-end">
             <div className="md:col-span-8">
