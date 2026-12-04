@@ -14,6 +14,11 @@ type RelatedInsightAction = {
 };
 
 const relatedActions: Readonly<Record<string, RelatedInsightAction>> = {
+  "revisar-bio-instagram-negocio": {
+    href: "/express/instagram-reset",
+    label: "Ver qué incluye Instagram Reset",
+    detail: "Puedes aplicar esta revisión por tu cuenta. Si además quieres ayuda para ordenar el perfil, aquí tienes el servicio de KYRUMA.",
+  },
   "como-saber-si-tu-web-esta-perdiendo-clientes": {
     href: "/diagnostico",
     label: "Hacer el diagnóstico gratuito",
