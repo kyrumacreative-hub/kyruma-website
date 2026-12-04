@@ -20,6 +20,46 @@ export type Insight = {
 
 export const insights: Insight[] = [
   {
+    slug: "revisar-bio-instagram-negocio",
+    channel: "authority",
+    title: "Cómo revisar la bio de Instagram de tu negocio en cinco minutos",
+    description: "Aclara qué hace tu negocio, para quién y cuál es el siguiente paso. Incluye un ejemplo ficticio y una prueba rápida del enlace.",
+    eyebrow: "INSTAGRAM / MARCA",
+    publishedAt: "2026-12-04",
+    readingTime: "3 min",
+    keywords: ["bio de Instagram para negocios", "revisar perfil de Instagram", "llamada a la acción"],
+    intro: [
+      "Lee tu perfil como si acabaras de descubrir el negocio. ¿Puedes decir qué hace, para quién y qué deberías hacer después sin abrir una publicación? Si no, prueba esta revisión antes de cambiar fotos, colores o destacados.",
+    ],
+    sections: [
+      {
+        heading: "1. Nombra lo que haces de forma concreta",
+        paragraphs: ["Empieza por la categoría o el servicio. Después, añade para quién es y, si ayuda a decidir, dónde lo ofreces. Prueba esta fórmula: qué haces + para quién + un detalle útil. Si tus clientes necesitan estar en tu ciudad, decirlo ayuda más que un adjetivo."],
+      },
+      {
+        heading: "2. Elige un siguiente paso y pruébalo",
+        paragraphs: ["Decide qué necesita hacer una persona interesada: consultar servicios, pedir disponibilidad o reservar, por ejemplo. Si escribes «Reserva una cita», el enlace debe llevar a la reserva, no a una portada sin una opción clara. Ábrelo desde tu móvil y comprueba el recorrido como lo haría alguien que no te conoce."],
+      },
+      {
+        heading: "Antes y después: ejemplo ficticio",
+        paragraphs: [
+          "Antes: «Estudio Nube. Pasión por los detalles. Haz clic aquí». No queda claro qué hace el estudio ni por qué abrir el enlace.",
+          "Después: «Fotografía de producto para pequeñas tiendas online. Consulta servicios y pide presupuesto». El enlace abre la página de servicios y el acceso al presupuesto. Estudio Nube es un negocio ficticio; no es un caso de cliente.",
+        ],
+      },
+      {
+        heading: "La prueba de los cinco minutos",
+        bullets: [
+          "Minuto 1: pide a alguien que lea la bio y te diga qué ofreces y para quién.",
+          "Minutos 2 y 3: sustituye frases genéricas por un servicio concreto y una acción clara.",
+          "Minutos 4 y 5: abre el enlace desde el móvil. ¿La primera pantalla permite hacer lo que promete la bio?",
+        ],
+        paragraphs: ["Si el enlace no cumple la promesa, ajusta el destino o cambia la llamada a la acción. No hace falta rediseñarlo todo para resolver ese desajuste."],
+      },
+    ],
+    matchStart: "seo_bio_instagram_negocio",
+  },
+  {
     slug: "como-saber-si-tu-web-esta-perdiendo-clientes",
     channel: "authority",
     title: "Cómo saber si tu web está perdiendo clientes",
