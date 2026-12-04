@@ -1,8 +1,8 @@
 import Link from "next/link";
-import type { WorkCase, WorkLocale } from "@/data/work";
+import { workCaseStatus, type WorkCase, type WorkLocale } from "@/data/work";
 
 export default function WorkCaseCard({ workCase, language }: { workCase: WorkCase; language: WorkLocale }) {
-  const status = language === "es" ? "Proyecto activo" : "Active project";
+  const status = workCaseStatus(workCase, language);
   const cta = language === "es" ? "Ver proyecto" : "View project";
 
   return (

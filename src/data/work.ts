@@ -10,6 +10,7 @@ export interface WorkCase {
   readonly updatedAt: string;
   readonly status: "active" | "completed";
   readonly publication: "public" | "hold";
+  readonly origin?: "studio";
   readonly headline: LocalizedText;
   readonly intro: LocalizedText;
   readonly sector: LocalizedText;
@@ -162,6 +163,7 @@ const allWorkCases: readonly WorkCase[] = [
     updatedAt: "2026-12-04",
     status: "active",
     publication: "public",
+    origin: "studio",
     headline: {
       es: "Raúl Marqués de la Torre",
       en: "Raúl Marqués de la Torre",
@@ -209,10 +211,61 @@ const allWorkCases: readonly WorkCase[] = [
       { label: "Facebook", url: "https://www.facebook.com/rauul.mt28/" },
     ],
   },
+  {
+    slug: "rmt-visual",
+    publicId: "RMT VISUAL",
+    client: "RMT Visual",
+    publicUrl: "https://rmtvisual.kyruma.com/",
+    updatedAt: "2026-12-04",
+    status: "active",
+    publication: "public",
+    origin: "studio",
+    headline: { es: "RMT Visual", en: "RMT Visual" },
+    intro: {
+      es: "Una web para el proyecto fotográfico de Raúl Marqués de la Torre, independiente de su portfolio como saxofonista.",
+      en: "A website for Raúl Marqués de la Torre’s photography project, separate from his saxophone portfolio.",
+    },
+    sector: { es: "Fotografía y cultura", en: "Photography and culture" },
+    project: { es: "Dirección visual y portfolio web", en: "Visual direction and web portfolio" },
+    summary: {
+      es: "Un portfolio fotográfico con tres series y una página de contratación para conciertos y eventos culturales. Las imágenes son del propio proyecto.",
+      en: "A photography portfolio with three series and a dedicated enquiries page for concerts and cultural events. The photographs come from the project itself.",
+    },
+    context: {
+      es: "Raúl necesitaba presentar su trabajo detrás de la cámara sin mezclarlo con su trayectoria musical. El reto era pasar de una galería a una web donde una persona interesada pudiera conocer su mirada y pedir presupuesto.",
+      en: "Raúl needed to present his work behind the camera without mixing it with his music career. The challenge was to turn a gallery into a site where prospective clients could see his approach and request a quote.",
+    },
+    direction: {
+      es: "La web ordena las fotografías en Escena, Retratos y Oficio. Una página independiente presenta la cobertura de conciertos y eventos culturales, con ejemplos reales y un correo preparado para solicitar presupuesto.",
+      en: "The site organises the photographs into Performance, Portraits and Craft. A dedicated page presents concert and cultural event coverage, with examples and a prefilled email for enquiries.",
+    },
+    services: {
+      es: ["Dirección visual", "Arquitectura de contenidos", "Portfolio web", "Recorrido de contratación"],
+      en: ["Visual direction", "Content architecture", "Web portfolio", "Enquiry flow"],
+    },
+    evidence: {
+      es: ["Web independiente publicada", "Galería de fotografía propia", "Página de fotografía de conciertos", "Solicitud de presupuesto por correo"],
+      en: ["Published standalone website", "Gallery of original photography", "Concert photography service page", "Email enquiry flow"],
+    },
+    next: {
+      es: "El portfolio irá creciendo con nuevos trabajos que se puedan mostrar. No se publican cifras de visitas, encargos o impacto sin datos verificados.",
+      en: "The portfolio will grow as new work becomes available to share. Traffic, bookings and impact figures will only be included once verified.",
+    },
+    socialLinks: [
+      { label: "Fotografía de conciertos", url: "https://rmtvisual.kyruma.com/fotografia-de-conciertos/" },
+      { label: "Instagram", url: "https://www.instagram.com/rmtvisual/" },
+    ],
+  },
 ] as const;
 
 export const workCases: readonly WorkCase[] = allWorkCases.filter((item) => item.publication === "public");
 
 export function getWorkCase(slug: string): WorkCase | undefined {
   return workCases.find((item) => item.slug === slug);
+}
+
+export function workCaseStatus(workCase: WorkCase, lang: WorkLocale) {
+  if (workCase.origin === "studio") return lang === "es" ? "Proyecto propio" : "Studio project";
+  if (workCase.status === "completed") return lang === "es" ? "Proyecto entregado" : "Completed project";
+  return lang === "es" ? "Proyecto activo" : "Active project";
 }

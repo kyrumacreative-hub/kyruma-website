@@ -2,21 +2,21 @@
 
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
-import type { WorkCase } from "@/data/work";
+import { workCaseStatus, type WorkCase } from "@/data/work";
 
 const copy = {
   es: {
     back: "Todos los trabajos", status: "Proyecto activo",
     context: "Contexto", direction: "Dirección", verified: "Evidencia disponible", scope: "Alcance",
     channels: "Canales activos",
-    note: "Este caso documenta trabajo real en curso. No publicamos resultados, métricas o impacto hasta poder verificarlos.",
+    note: "Este caso documenta trabajo realizado. No publicamos resultados, métricas o impacto hasta poder verificarlos.",
     next: "Siguiente capítulo", visit: "Visitar", cta: "Hablar de un proyecto",
   },
   en: {
     back: "All work", status: "Active project",
     context: "Context", direction: "Direction", verified: "Available evidence", scope: "Scope",
     channels: "Active channels",
-    note: "This case documents real work in progress. We do not publish outcomes, metrics or impact until they can be verified.",
+    note: "This case documents work that has been carried out. We do not publish outcomes, metrics or impact until they can be verified.",
     next: "Next chapter", visit: "Visit", cta: "Discuss a project",
   },
 } as const;
@@ -30,7 +30,7 @@ export default function WorkCaseDetail({ workCase }: { workCase: WorkCase }) {
         <div className="site-container flex min-h-[calc(92svh-10rem)] flex-col justify-between pb-12">
           <div className="flex flex-wrap items-center justify-between gap-5 border-b border-[var(--border)] pb-6">
             <Link className="text-link" href="/trabajos"><span>←</span>{t.back}</Link>
-            <div className="flex items-center gap-4"><span className="micro">{workCase.publicId}</span><span className="rounded-full border border-[var(--primary)] px-3 py-1 text-[10px] uppercase tracking-[.16em] text-[var(--primary)]">{t.status}</span></div>
+            <div className="flex items-center gap-4"><span className="micro">{workCase.publicId}</span><span className="rounded-full border border-[var(--primary)] px-3 py-1 text-[10px] uppercase tracking-[.16em] text-[var(--primary)]">{workCaseStatus(workCase, language)}</span></div>
           </div>
           <div className="py-16 md:py-24"><p className="micro">{workCase.sector[language]} · {workCase.project[language]}</p><h1 className="mt-8 max-w-[12ch] text-[clamp(4rem,11vw,10rem)] font-light leading-[.84] tracking-[-.075em]">{workCase.headline[language]}</h1></div>
           <div className="grid gap-8 border-t border-[var(--border)] pt-8 lg:grid-cols-12"><p className="text-xl font-light leading-[1.45] tracking-[-.02em] md:text-2xl lg:col-span-7">{workCase.intro[language]}</p><p className="body-copy lg:col-span-4 lg:col-start-9">{workCase.summary[language]}</p></div>

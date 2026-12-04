@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import WorkCaseDetail from "@/components/work/WorkCaseDetail";
-import { getWorkCase, workCases } from "@/data/work";
+import { getWorkCase, workCases, workCaseStatus } from "@/data/work";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -15,10 +15,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!workCase) return {};
   const description = workCase.summary.es;
   const url = `/trabajos/${workCase.slug}`;
+  const label = workCaseStatus(workCase, "es");
   return {
-    title: `${workCase.client} — Proyecto activo`, description,
+    title: `${workCase.client} — ${label}`, description,
     alternates: { canonical: url },
-    openGraph: { title: `${workCase.client} — Proyecto activo | KYRUMA`, description, url, type: "article", images: ["/og-image.jpg"] },
+    openGraph: { title: `${workCase.client} — ${label} | KYRUMA`, description, url, type: "article", images: ["/og-image.jpg"] },
     twitter: { card: "summary_large_image", title: `${workCase.client} | KYRUMA`, description, images: ["/og-image.jpg"] },
   };
 }
