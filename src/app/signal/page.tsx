@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SignalSignup from "@/components/signal/SignalSignup";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "KYRUMA / SIGNAL | Una señal útil cada semana",
@@ -77,6 +78,17 @@ export default async function SignalPage({
           <div className="md:col-span-7">
             <SignalSignup initialStatus={initialStatus} />
           </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="site-container grid gap-10 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-8">
+            <p className="section-label">ARCHIVO<span className="accent-dot" /></p>
+            <h2 className="mt-8 text-[clamp(2.4rem,5vw,4.4rem)] font-light tracking-[-.045em]">SIGNAL n.º 1 · La brecha de percepción.</h2>
+            <p className="mt-5 max-w-2xl leading-7 text-[var(--muted)]">Qué ocurre cuando un negocio evoluciona y su web, mensaje o identidad siguen contando una versión anterior.</p>
+          </div>
+          <div className="md:col-span-4 md:text-right"><Link href="/signal/01-brecha-percepcion" className="button-primary inline-flex">Leer la edición <span>→</span></Link></div>
         </div>
       </section>
     </main>

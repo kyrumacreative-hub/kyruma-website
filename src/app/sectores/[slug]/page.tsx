@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getSegment, segments } from "@/data/segments";
+
+export function generateStaticParams() {
+  return segments.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const segment = getSegment((await params).slug);
+  if (!segment) return {};
+  return {
+    title: `${segment.title} | KYRUMA`,
+    description: segment.description,
+    alternates: { canonical: `/sectores/${segment.slug}` },
+  };
+}
+
+export default async function SegmentPage({ params }: { params: Promise<{ slug: string }> }) {
+  const segment = getSegment((await params).slug);
+  if (!segment) notFound();
+  return (
+    <main className="bg-[var(--background)] text-[var(--foreground)]">
+      <section className="border-b border-[var(--border)] pt-36">
+        <div className="site-container pb-20 md:pb-28">
+          <p className="section-label">{segment.eyebrow}<span className="accent-dot" /></p>
+          <h1 className="mt-8 max-w-5xl text-[clamp(3.2rem,8vw,7rem)] font-light leading-[.96] tracking-[-.055em]">{segment.title}</h1>
+          <p className="mt-10 max-w-3xl text-lg font-light leading-[1.8] text-[var(--muted)]">{segment.description}</p>
+        </div>
+      </section>
+      <section className="section">
+        <div className="site-container grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-5"><p className="section-label">LA BRECHA<span className="accent-dot" /></p><h2 className="mt-8 text-[clamp(2.4rem,5vw,4.7rem)] font-light leading-none tracking-[-.045em]">Lo que eres y lo que se percibe.</h2></div>
+          <div className="md:col-span-7"><p className="max-w-3xl text-xl font-light leading-[1.75]">{segment.problem}</p><div className="mt-10 grid gap-px bg-[var(--border)] sm:grid-cols-2">{segment.outcomes.map((item, index) => <div key={item} className="bg-[var(--surface)] p-7"><span className="text-xs text-[var(--primary)]">0{index + 1}</span><p className="mt-8 text-lg">{item}</p></div>)}</div></div>
+        </div>
+      </section>
+      <section className="section surface-section">
+        <div className="site-container"><p className="section-label">CÓMO EMPEZAR<span className="accent-dot" /></p><div className="mt-12 grid gap-px bg-[var(--border)] lg:grid-cols-3">{segment.services.map((service, index) => <article key={service.title} className="flex flex-col bg-[var(--surface)] p-8 md:p-10"><span className="text-xs text-[var(--primary)]">0{index + 1}</span><h2 className="mt-12 text-3xl font-light tracking-[-.04em]">{service.title}</h2><p className="mt-5 flex-1 leading-7 text-[var(--muted)]">{service.body}</p><Link href={service.href} className="text-link mt-9">{service.label} <span>→</span></Link></article>)}</div></div>
+      </section>
+      <section className="section"><div className="site-container grid gap-10 md:grid-cols-12 md:items-end"><div className="md:col-span-8"><p className="section-label">EVIDENCIA, NO PROMESAS<span className="accent-dot" /></p><p className="mt-8 max-w-3xl text-2xl font-light leading-[1.55]">{segment.proof}</p></div><div className="md:col-span-4 md:text-right"><Link href="/trabajos" className="button-primary inline-flex">Ver trabajo publicado <span>→</span></Link></div></div></section>
+    </main>
+  );
+}

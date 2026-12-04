@@ -64,6 +64,8 @@ export default function Footer() {
           </p>
           <div className="mt-4 flex flex-col gap-3 text-sm text-[var(--muted)]">
             <Link href="/insights" className="transition-colors hover:text-[var(--foreground)]">Insights</Link>
+            <Link href="/sectores" className="transition-colors hover:text-[var(--foreground)]">{language === "es" ? "Sectores" : "Sectors"}</Link>
+            <Link href="/signal" className="transition-colors hover:text-[var(--foreground)]">SIGNAL</Link>
             <Link href="/match" className="transition-colors hover:text-[var(--foreground)]">KYRUMA Match</Link>
             <Link href="/granada" className="transition-colors hover:text-[var(--foreground)]">Granada</Link>
           </div>
