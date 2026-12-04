@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import WorkCaseCard from "@/components/work/WorkCaseCard";
 import { workCases } from "@/data/work";
 
@@ -18,5 +19,11 @@ export default function WorkPage() {
   ].filter((group) => group.cases.length).map((group) => <section key={group.id} aria-labelledby={group.id} className="mt-24 border-t border-[var(--border)] pt-12">
     <h2 id={group.id} className="text-4xl font-light tracking-[-.045em] md:text-5xl">{group.title}</h2>
     {group.cases.map((workCase) => <WorkCaseCard key={workCase.slug} workCase={workCase} language="es" />)}
-  </section>)}</div></main>;
+  </section>)}
+    <section aria-labelledby="trabajos-contacto" className="mt-24 border-t border-[var(--border)] pt-12">
+      <h2 id="trabajos-contacto" className="text-4xl font-light tracking-[-.045em] md:text-5xl">¿Tienes un proyecto en mente?</h2>
+      <p className="body-copy mt-5 max-w-xl">Cuéntanos qué quieres conseguir y en qué punto estás.</p>
+      <Link href="/#contact" className="button-primary mt-8">Solicitar presupuesto</Link>
+    </section>
+  </div></main>;
 }
