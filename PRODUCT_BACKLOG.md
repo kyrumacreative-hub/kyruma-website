@@ -20,6 +20,7 @@ Este documento es la fuente única de prioridades del producto. Las ideas se reg
 - Consolidar `/trabajos` como página canónica del portfolio y mantener una URL propia por proyecto.
 - Incorporar Pequeñas Luces y Rihat Sax Quartet con información verificable, sin inventar alcance, resultados ni métricas.
 - Actualizar navegación, metadata y sitemap conservando el sistema visual y bilingüe existente.
+- Añadir acceso directo al presupuesto de marketing desde Cultura y Música, sin cambios en el formulario.
 - Alinear el sitemap de KYRUMA con las rutas canónicas e indexables; incluir el catálogo de Express sin cambiar robots ni redirecciones.
 - Hacer visible el acceso al formulario de contacto desde el índice y las fichas de Trabajo, sin cambiar el formulario ni los enlaces a los proyectos.
 - Añadir a la ficha de RMT Visual el enlace a sus retratos para músicos y agrupaciones ya publicados.
