@@ -170,6 +170,10 @@ const allWorkCases: readonly WorkCase[] = [
         "url": "https://rihatsaxquartet.kyruma.com/ciudades/"
       },
       {
+        "label": "Conoce a los músicos del cuarteto",
+        "url": "https://rihatsaxquartet.kyruma.com/miembros/"
+      },
+      {
         "label": "Instagram",
         "url": "https://www.instagram.com/rihatquartet/"
       }
@@ -220,6 +224,9 @@ const allWorkCases: readonly WorkCase[] = [
       es: "El proyecto está entregado. Este caso permanece deliberadamente limitado a trabajo y entregables verificables; no publicamos métricas de rendimiento que no estén documentadas.",
       en: "The project is delivered. This case is deliberately limited to verifiable work and deliverables; no undocumented performance metrics are published.",
     },
+    socialLinks: [
+      { label: "Guía de hoteles de Disneyland Paris", url: "https://magicbywhyso.kyruma.com/guia-hoteles-disneyland-paris" },
+    ],
   },
   {
     slug: "raul-marques-de-la-torre",
