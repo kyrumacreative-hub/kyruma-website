@@ -11,6 +11,7 @@ Este documento es la fuente única de prioridades del producto. Las ideas se reg
 - Mantener consentimiento de privacidad y newsletter separados; no simular altas automáticas sin una audiencia conectada.
 - Conectar el diagnóstico con la infraestructura de leads, email, atribución y analítica existentes.
 - Preparar el primer ciclo editorial y de outreach reutilizando el diagnóstico, los casos y KYRUMA EXPRESS KX-001.
+- Enlazar cada artículo público de Insights con el diagnóstico o un caso verificable, sin alterar sus llamadas a contacto ni las guías segmentadas.
 
 ### KYRUMA Website · Multipage Projects — ACTIVE
 
