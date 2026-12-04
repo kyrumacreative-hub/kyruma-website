@@ -21,6 +21,7 @@ Este documento es la fuente única de prioridades del producto. Las ideas se reg
 - Incorporar Pequeñas Luces y Rihat Sax Quartet con información verificable, sin inventar alcance, resultados ni métricas.
 - Actualizar navegación, metadata y sitemap conservando el sistema visual y bilingüe existente.
 - Hacer visible el acceso al formulario de contacto desde el índice y las fichas de Trabajo, sin cambiar el formulario ni los enlaces a los proyectos.
+- Añadir a la ficha de RMT Visual el enlace a sus retratos para músicos y agrupaciones ya publicados.
 
 ### KYRUMA Revenue System v1 — ACTIVE
 
