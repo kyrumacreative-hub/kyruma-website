@@ -326,6 +326,7 @@ const allWorkCases: readonly WorkCase[] = [
     },
     socialLinks: [
       { label: "Fotografía de conciertos", url: "https://rmtvisual.kyruma.com/fotografia-de-conciertos/" },
+      { label: "Retratos para músicos y agrupaciones", url: "https://rmtvisual.kyruma.com/retratos-para-musicos/" },
       { label: "Instagram", url: "https://www.instagram.com/rmtvisual/" },
     ],
   },
