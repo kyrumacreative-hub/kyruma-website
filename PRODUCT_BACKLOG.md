@@ -26,6 +26,7 @@ Este documento es la fuente única de prioridades del producto. Las ideas se reg
 
 - Lanzar KYRUMA EXPRESS™ como línea accesible sin degradar el posicionamiento premium.
 - Publicar únicamente KX-001 — Instagram Reset como producto disponible a 29 €.
+- Mostrar Instagram Reset en el catálogo de servicios con enlace a su ficha y distinguir su envío de brief del flujo general.
 - Conectar la capa editorial de `kyruma.com` con el checkout existente de Shopify.
 - Reutilizar consentimiento, analítica, email y seguridad existentes para el brief poscompra.
 - Preparar KYRUMA MATCH™ sin bloquear el Revenue MVP cuando falten secretos de Telegram.
