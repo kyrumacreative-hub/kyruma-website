@@ -159,7 +159,7 @@ const allWorkCases: readonly WorkCase[] = [
     publicId: "KYR-001",
     client: "Raúl Marqués de la Torre",
     publicUrl: "https://raulmarquesdelatorre.com",
-    updatedAt: "2026-09-01",
+    updatedAt: "2026-12-04",
     status: "active",
     publication: "public",
     headline: {
@@ -167,40 +167,40 @@ const allWorkCases: readonly WorkCase[] = [
       en: "Raúl Marqués de la Torre",
     },
     intro: {
-      es: "Un proyecto cliente founder-controlled, impulsado por el fundador de KYRUMA, donde música, estilo y cultura se articulan como una identidad editorial reconocible.",
-      en: "A founder-controlled client project where music, style and culture are shaped into a recognizable editorial identity.",
+      es: "Un portfolio profesional para Raúl Marqués de la Torre, saxofonista clásico en formación entre Madrid y Granada.",
+      en: "A professional portfolio for Raúl Marqués de la Torre, a classical saxophonist studying in Granada with ties to Madrid.",
     },
     sector: {
-      es: "Marca personal y cultura",
-      en: "Personal brand and culture",
+      es: "Música y cultura",
+      en: "Music and culture",
     },
     project: {
-      es: "Web, marca y redes sociales",
-      en: "Web, brand and social media",
+      es: "Portfolio artístico y experiencia web",
+      en: "Artist portfolio and web experience",
     },
     summary: {
-      es: "Un proyecto cliente founder-controlled que desarrolla RMT como sistema de marca, experiencia web y presencia social conectada.",
-      en: "A founder-controlled client project developing RMT as a connected brand system, web experience and social presence.",
+      es: "De un archivo editorial a un portfolio musical centrado en el saxofón clásico: formación, repertorio, trayectoria y contacto para proyectos artísticos.",
+      en: "From an editorial archive to a classical saxophone portfolio covering training, repertoire, performance experience and enquiries about artistic projects.",
     },
     context: {
-      es: "RMT reúne una práctica personal en torno a la música, el estilo, los viajes y la cultura. Es un cliente founder-controlled de KYRUMA y permite demostrar proceso, criterio y sistema, pero no se presenta como validación de un cliente externo independiente.",
-      en: "RMT brings together a personal practice around music, style, travel and culture. It is a founder-controlled KYRUMA client and demonstrates process, judgement and system thinking, but is not presented as independent external-client validation.",
+      es: "La web anterior mezclaba música, estilo y vida personal. La nueva etapa necesitaba poner el saxofón en primer plano y mostrar una trayectoria todavía en formación. Es un proyecto del fundador de KYRUMA, no una referencia de un cliente externo.",
+      en: "The previous site combined music, style and personal interests. The next step was to put the saxophone first and reflect a career still in development. This is a project for KYRUMA’s founder, not an external client reference.",
     },
     direction: {
-      es: "KYRUMA está desarrollando una expresión editorial coherente bajo la idea «Process. Passion. Purpose.», con una web-archivo activa y un sistema de contenidos para Instagram, TikTok, YouTube y Facebook.",
-      en: "KYRUMA is developing a coherent editorial expression around ‘Process. Passion. Purpose.’, with an active web archive and a content system for Instagram, TikTok, YouTube and Facebook.",
+      es: "La web organiza la biografía, el repertorio, la formación y la actividad musical. El material de prensa y el contacto tienen un espacio propio para facilitar que alguien conozca su trabajo y pueda proponerle una colaboración.",
+      en: "The site brings biography, repertoire, training and performance activity into a clear structure. Dedicated press and contact sections make it easier to learn about his work and propose a collaboration.",
     },
     services: {
-      es: ["Estrategia de marca", "Identidad editorial", "Experiencia web", "Sistema de contenidos", "Dirección de RRSS"],
-      en: ["Brand strategy", "Editorial identity", "Web experience", "Content system", "Social media direction"],
+      es: ["Posicionamiento artístico", "Arquitectura de contenidos", "Experiencia web"],
+      en: ["Artist positioning", "Content architecture", "Web experience"],
     },
     evidence: {
-      es: ["Identidad RMT activa", "Web editorial publicada", "Archivo de música, estilo y vida", "Presencia social conectada en cuatro canales"],
-      en: ["Active RMT identity", "Published editorial website", "Music, style and life archive", "Connected social presence across four channels"],
+      es: ["Portfolio musical publicado", "Biografía, formación y repertorio en la web", "Material de prensa descargable", "Contacto para propuestas y colaboraciones"],
+      en: ["Published music portfolio", "Biography, training and repertoire on the site", "Downloadable press materials", "Contact for proposals and collaborations"],
     },
     next: {
-      es: "La siguiente fase conecta el crecimiento del archivo web con una cadencia editorial coherente en redes sociales, sin adelantar resultados todavía no medidos.",
-      en: "The next phase connects the growth of the web archive with a coherent editorial rhythm across social media, without anticipating outcomes that have not yet been measured.",
+      es: "La web está preparada para incorporar nuevas interpretaciones y actuaciones a medida que se confirmen. No se publican métricas de impacto sin datos verificados.",
+      en: "The site can grow to include new recordings and confirmed performances. No impact metrics are published without verified data.",
     },
     socialLinks: [
       { label: "Instagram", url: "https://www.instagram.com/raulmarquesdlt/" },
