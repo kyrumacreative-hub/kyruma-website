@@ -7,6 +7,36 @@ import { getInsight, insights } from "@/data/insights";
 
 type Props = { params: Promise<{ slug: string }> };
 
+type RelatedInsightAction = {
+  href: string;
+  label: string;
+  detail: string;
+};
+
+const relatedActions: Readonly<Record<string, RelatedInsightAction>> = {
+  "como-saber-si-tu-web-esta-perdiendo-clientes": {
+    href: "/diagnostico",
+    label: "Hacer el diagnóstico gratuito",
+    detail: "Responde diez preguntas para localizar dónde pierde claridad tu web antes de invertir en cambios.",
+  },
+  "auditoria-web-que-revisar": {
+    href: "/diagnostico",
+    label: "Empezar el diagnóstico gratuito",
+    detail: "Contrasta tu mensaje, la confianza que transmite tu web y el siguiente paso que ofreces antes de plantear un rediseño.",
+  },
+  "branding-para-empresas-cuando-necesitas": {
+    href: "/trabajos/magic-by-whyso",
+    label: "Ver el caso Magic By Whyso",
+    detail: "Un ejemplo de cómo ordenar una identidad existente y llevarla a la web sin empezar de cero.",
+  },
+  "diseno-web-granada-que-debe-incluir": {
+    href: "/trabajos/raul-marques-de-la-torre",
+    label: "Ver el caso Raúl Marqués de la Torre",
+    detail: "Un ejemplo de estructura web: el repertorio, la trayectoria y el contacto tienen cada uno su lugar.",
+  },
+};
+
+
 export function generateStaticParams() {
   return insights.map(({ slug }) => ({ slug }));
 }
@@ -45,6 +75,7 @@ export default async function InsightPage({ params }: Props) {
   const insight = getInsight(slug);
   if (!insight) notFound();
   const isSegmentedInsight = insight.channel === "segmented";
+  const relatedAction = !isSegmentedInsight ? relatedActions[insight.slug] : undefined;
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -140,6 +171,14 @@ export default async function InsightPage({ params }: Props) {
                   <p className="section-label">SIGUIENTE PASO<span className="accent-dot" /></p>
                   <h2 className="mt-7 text-4xl font-light tracking-[-.04em]">Si el problema es estructural, el siguiente paso no es producir más.</h2>
                   <p className="mt-5 max-w-xl leading-7 text-[var(--muted)]">Podemos revisar qué ha cambiado en tu negocio, qué parte ya no está siendo bien percibida y qué debería resolverse primero antes de decidir un proyecto.</p>
+                  {relatedAction && (
+                    <div className="mt-7 border-l border-[var(--border)] pl-4">
+                      <p className="max-w-xl leading-7 text-[var(--muted)]">{relatedAction.detail}</p>
+                      <Link href={relatedAction.href} className="text-link mt-2 inline-flex">
+                        {relatedAction.label} <span aria-hidden="true">→</span>
+                      </Link>
+                    </div>
+                  )}
                   <Link href="/#contact" className="button-primary mt-8 inline-flex">Iniciar una conversación <span>→</span></Link>
                 </section>
                 <div className="mt-12 flex flex-wrap gap-4">
