@@ -47,8 +47,8 @@ export const segments: Segment[] = [
     outcomes: ["Biografía y propuesta artística claras", "Material de contratación fácil de consultar", "Archivo visual y audiovisual bien organizado", "Web y redes que parecen parte del mismo proyecto"],
     services: [
       { title: "Pieza Express", body: "Cartel, dossier breve, textos o contenidos para resolver una necesidad inmediata.", href: "/express/servicios", label: "Ver opciones asequibles" },
-      { title: "Identidad y dossier", body: "Una base visual y verbal coherente para presentar el proyecto.", href: "/services/visual-identity", label: "Ver identidad" },
-      { title: "Web artística", body: "Repertorio, agenda, materiales, prensa y contacto en una experiencia responsive.", href: "/services/web-experience", label: "Ver experiencia web" },
+      { title: "Identidad y dossier", body: "Una base visual y verbal coherente para presentar el proyecto.", href: "/#contact", label: "Consultar identidad y dossier" },
+      { title: "Web artística", body: "Repertorio, agenda, materiales, prensa y contacto en una experiencia responsive.", href: "#webs-en-practica", label: "Ver ejemplos de webs artísticas" },
     ],
     proof: "KYRUMA conoce el sector desde dentro. Esa cercanía ayuda a diseñar para las necesidades reales de artistas, programadores, centros y audiencias.",
   },
