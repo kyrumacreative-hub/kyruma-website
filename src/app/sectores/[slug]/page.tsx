@@ -38,6 +38,18 @@ export default async function SegmentPage({ params }: { params: Promise<{ slug: 
       <section className="section surface-section">
         <div className="site-container"><p className="section-label">CÓMO EMPEZAR<span className="accent-dot" /></p><div className="mt-12 grid gap-px bg-[var(--border)] lg:grid-cols-3">{segment.services.map((service, index) => <article key={service.title} className="flex flex-col bg-[var(--surface)] p-8 md:p-10"><span className="text-xs text-[var(--primary)]">0{index + 1}</span><h2 className="mt-12 text-3xl font-light tracking-[-.04em]">{service.title}</h2><p className="mt-5 flex-1 leading-7 text-[var(--muted)]">{service.body}</p><Link href={service.href} className="text-link mt-9">{service.label} <span>→</span></Link></article>)}</div></div>
       </section>
+      {segment.slug === "cultura-musica" && (
+        <aside aria-labelledby="cultura-local" className="section border-b border-[var(--border)]">
+          <div className="site-container grid gap-8 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-8">
+              <p className="section-label">CULTURA DE CERCA<span className="accent-dot" /></p>
+              <h2 id="cultura-local" className="mt-7 text-4xl font-light tracking-[-.045em]">Pequeñas Luces</h2>
+              <p className="mt-4 max-w-2xl leading-7 text-[var(--muted)]">El podcast de las niñas de catequesis de Morata de Tajuña reúne historias, entrevistas y episodios para escuchar en familia. Su web publica el archivo y propuestas para seguir cada historia en casa.</p>
+            </div>
+            <div className="md:col-span-4 md:text-right"><a href="https://pequenasluces.kyruma.com/" className="text-link">Visitar la web de Pequeñas Luces</a></div>
+          </div>
+        </aside>
+      )}
       <section className="section"><div className="site-container grid gap-10 md:grid-cols-12 md:items-end"><div className="md:col-span-8"><p className="section-label">EVIDENCIA, NO PROMESAS<span className="accent-dot" /></p><p className="mt-8 max-w-3xl text-2xl font-light leading-[1.55]">{segment.proof}</p></div><div className="md:col-span-4 md:text-right"><Link href="/trabajos" className="button-primary inline-flex">Ver trabajo publicado <span>→</span></Link></div></div></section>
     </main>
   );
