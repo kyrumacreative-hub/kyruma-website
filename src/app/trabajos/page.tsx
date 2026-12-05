@@ -23,7 +23,11 @@ export default function WorkPage() {
     <section aria-labelledby="trabajos-contacto" className="mt-24 border-t border-[var(--border)] pt-12">
       <h2 id="trabajos-contacto" className="text-4xl font-light tracking-[-.045em] md:text-5xl">¿Tienes un proyecto en mente?</h2>
       <p className="body-copy mt-5 max-w-xl">Cuéntanos qué quieres conseguir y en qué punto estás.</p>
-      <Link href="/#contact" className="button-primary mt-8">Solicitar presupuesto</Link>
+      <p className="body-copy mt-5 max-w-xl">Si trabajas en música, artes escénicas o cultura, puedes empezar por la página del sector.</p>
+      <div className="mt-8 flex flex-wrap items-center gap-6">
+        <Link href="/sectores/cultura-musica" className="text-link">Explorar servicios para cultura y música <span aria-hidden="true">→</span></Link>
+        <Link href="/#contact" className="button-primary">Solicitar presupuesto</Link>
+      </div>
     </section>
   </div></main>;
 }
