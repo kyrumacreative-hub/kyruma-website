@@ -46,7 +46,10 @@ export default async function SegmentPage({ params }: { params: Promise<{ slug: 
               <h2 id="cultura-local" className="mt-7 text-4xl font-light tracking-[-.045em]">Pequeñas Luces</h2>
               <p className="mt-4 max-w-2xl leading-7 text-[var(--muted)]">El podcast de las niñas de catequesis de Morata de Tajuña reúne historias, entrevistas y episodios para escuchar en familia. Su web publica el archivo y propuestas para seguir cada historia en casa.</p>
             </div>
-            <div className="md:col-span-4 md:text-right"><a href="https://pequenasluces.kyruma.com/" className="text-link">Visitar la web de Pequeñas Luces</a></div>
+            <div className="flex flex-col items-start gap-3 md:col-span-4 md:items-end md:text-right">
+              <a href="https://pequenasluces.kyruma.com/" className="text-link">Visitar la web de Pequeñas Luces</a>
+              <Link href="/trabajos/pequenas-luces" className="text-link">Ver el caso Pequeñas Luces <span aria-hidden="true">→</span></Link>
+            </div>
           </div>
         </aside>
       )}
