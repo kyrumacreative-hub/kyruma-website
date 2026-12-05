@@ -21,9 +21,25 @@ const copy = {
   },
 } as const;
 
+const cultureServiceCopy: Readonly<Partial<Record<string, Record<"es" | "en", string>>>> = {
+  "pequenas-luces": {
+    es: "Si tu proyecto reúne episodios, historias o materiales, puedes explorar cómo ordenarlos en una web propia.",
+    en: "If your project brings together episodes, stories or resources, explore how to make them easier to find on a website of your own.",
+  },
+  "rihat-sax-quartet": {
+    es: "Si tu agrupación necesita presentar su programa y sus materiales a programadores, aquí puedes ver las opciones de web artística.",
+    en: "If your ensemble needs to present its programme and materials to concert programmers, explore the options for an artist website.",
+  },
+  "raul-marques-de-la-torre": {
+    es: "Si necesitas reunir tu trayectoria, repertorio y materiales de prensa, descubre qué puede incluir tu portfolio artístico.",
+    en: "If you need to bring together your career, repertoire and press materials, explore what an artist portfolio can include.",
+  },
+};
+
 export default function WorkCaseDetail({ workCase }: { workCase: WorkCase }) {
   const { language } = useLanguage();
   const t = copy[language];
+  const cultureService = cultureServiceCopy[workCase.slug]?.[language];
   return (
     <main className="bg-[var(--background)] text-[var(--foreground)]">
       <section className="min-h-[92svh] pt-32 md:pt-40">
@@ -47,7 +63,12 @@ export default function WorkCaseDetail({ workCase }: { workCase: WorkCase }) {
         <div className="lg:col-span-5 lg:col-start-8"><p className="section-label">{t.scope}<span className="accent-dot" /></p><div className="mt-10 flex flex-wrap gap-3">{workCase.services[language].map((item) => <span key={item} className="rounded-full border border-[var(--border-strong)] px-4 py-3 text-sm">{item}</span>)}</div>{workCase.socialLinks?.length ? <div className="mt-10"><p className="micro">{t.channels}</p><div className="mt-4 flex flex-wrap gap-x-5 gap-y-3">{workCase.socialLinks.map((item) => <a key={item.url} href={item.url} target="_blank" rel="noopener noreferrer" className="text-link">{item.label}<span>↗</span></a>)}</div></div> : null}<p className="mt-10 border-l border-[var(--primary)] pl-5 text-sm leading-relaxed text-[var(--muted)]">{t.note}</p></div>
       </div></section>
 
-      <section className="section border-t border-[var(--border)]"><div className="site-container grid gap-12 lg:grid-cols-12"><p className="section-label lg:col-span-3">{t.next}<span className="accent-dot" /></p><div className="lg:col-span-8 lg:col-start-5"><h2 className="section-title">{workCase.next[language]}</h2><div className="mt-10 flex flex-wrap items-center gap-6"><Link href="/#contact" className="button-primary">{t.cta}</Link>{workCase.publicUrl ? <a href={workCase.publicUrl} target="_blank" rel="noopener noreferrer" className="text-link rounded-full border border-[var(--border-strong)] px-6 py-4">{t.visit} {workCase.client}<span aria-hidden="true">↗</span></a> : null}</div></div></div></section>
+      <section className="section border-t border-[var(--border)]"><div className="site-container grid gap-12 lg:grid-cols-12"><p className="section-label lg:col-span-3">{t.next}<span className="accent-dot" /></p><div className="lg:col-span-8 lg:col-start-5"><h2 className="section-title">{workCase.next[language]}</h2>{cultureService && (
+        <div className="mt-8 border-l border-[var(--border-strong)] pl-5">
+          <p className="max-w-xl leading-7 text-[var(--muted)]">{cultureService}</p>
+          <Link href="/sectores/cultura-musica" className="text-link mt-3 inline-flex">{language === "es" ? "Explorar servicios para cultura y música" : "Explore services for culture and music"} <span aria-hidden="true">→</span></Link>
+        </div>
+      )}<div className="mt-10 flex flex-wrap items-center gap-6"><Link href="/#contact" className="button-primary">{t.cta}</Link>{workCase.publicUrl ? <a href={workCase.publicUrl} target="_blank" rel="noopener noreferrer" className="text-link rounded-full border border-[var(--border-strong)] px-6 py-4">{t.visit} {workCase.client}<span aria-hidden="true">↗</span></a> : null}</div></div></div></section>
     </main>
   );
 }
